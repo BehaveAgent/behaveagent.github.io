@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Pose tracking, BehaveAgent documentation</title>
+<meta name="claude:search" content="BehaveAgent builds a pose model for your recordings. It labels a small set of frames, trains a model on them and applies the model to every frame. This page explains the steps, the settings that matter and how to judge the tracks.">
+<meta name="description" content="BehaveAgent builds a pose model for your recordings. It labels a small set of frames, trains a model on them and applies the model to every frame. This page explains the steps, the settings that matter and how to judge the tracks.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="" data-build="pages" data-root="../">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="bar">
+<a class="brand" href="../index.html"><span class="logo"><img src="../assets/img/logo.png" width="42" height="42" alt=""><i class="lid"></i></span>BehaveAgent</a>
+<nav aria-label="Main"><a class="long" href="installation.html">Documentation</a><a class="long" href="troubleshooting.html">Troubleshooting</a><a class="long" href="https://github.com/alms93/BehaveAgent">GitHub</a></nav>
+<button class="find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="icon" id="lamp" type="button"><svg class="moon" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M18.800 13.900A8.300 8.300 0 0 1 8.100 3.200a8.300 8.300 0 1 0 10.700 10.700z"/></svg><svg class="sun" viewBox="0 0 22 22" aria-hidden="true" hidden><circle cx="11" cy="11" r="4.200" fill="currentColor"/><path d="M11 1.500v3M11 17.500v3M1.500 11h3M17.500 11h3M4.300 4.300l2.100 2.100M15.600 15.600l2.100 2.100M4.300 17.700l2.100-2.100M15.600 6.400l2.100-2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="progress"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div></div><div class="docs"><nav class="side" aria-label="Documentation"><button class="menu" type="button" aria-expanded="false">All pages</button><div class="links"><h2>Get started</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="models.html">Connect models</a></li><li><a href="data.html">Add your data</a></li></ul><h2>Tutorial</h2><ul><li><a href="tutorial-open-field.html">Compare groups in the open field</a></li></ul><h2>Guides</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html">Command line</a></li><li><a href="tracking.html" aria-current=page>Pose tracking</a></li><li><a href="segmentation.html">Segmentation</a></li><li><a href="electrophysiology.html">Electrophysiology</a></li><li><a href="learning.html">Learning and libraries</a></li><li><a href="discovery.html">Discovery</a></li><li><a href="checking.html">Check an analysis</a></li></ul><h2>Reference</h2><ul><li><a href="commands.html">Commands</a></li><li><a href="settings-reference.html">Settings</a></li><li><a href="files.html">Files and outputs</a></li><li><a href="privacy.html">Data and privacy</a></li><li><a href="glossary.html">Glossary</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><h2>Project</h2><ul><li><a href="architecture.html">Architecture</a></li><li><a href="development.html">Development</a></li><li><a href="citation.html">Cite and license</a></li></ul></div></nav><main id="main"><article class="page" id="tracking"><div class="text"><h1>Pose tracking</h1>
+<p>BehaveAgent builds a pose model for your recordings. It labels a small set of frames, trains a model on them and applies the model to every frame. This page explains the steps, the settings that matter and how to judge the tracks.</p>
+<h2 id="tracking-how-it-works">How it works<a class="hash" href="#tracking-how-it-works" aria-label="Link to this section">#</a></h2>
+<ol class="pipeline"><li><div class="pic"><img src="../assets/img/arena.jpg" alt="Video frame of a mouse in an open field"></div>Recording</li><li><div class="pic"><svg viewBox="0 0 224 224" role="img" aria-label="Mouse with five labeled keypoints"><image href="../assets/img/labels25.webp" width="1120" height="1120"/><line x1="135.7" y1="74.6" x2="121.0" y2="91.6" stroke="#fff" stroke-width="2.2"/><line x1="135.7" y1="74.6" x2="132.8" y2="95.6" stroke="#fff" stroke-width="2.2"/><line x1="121.0" y1="91.6" x2="100.1" y2="130.6" stroke="#fff" stroke-width="2.2"/><line x1="132.8" y1="95.6" x2="100.1" y2="130.6" stroke="#fff" stroke-width="2.2"/><line x1="100.1" y1="130.6" x2="73.7" y2="172.3" stroke="#fff" stroke-width="2.2"/><circle cx="135.7" cy="74.6" r="5" fill="#e2465f"/><circle cx="121.0" cy="91.6" r="5" fill="#fdb535"/><circle cx="132.8" cy="95.6" r="5" fill="#fdb535"/><circle cx="100.1" cy="130.6" r="5" fill="#00a0d2"/><circle cx="73.7" cy="172.3" r="5" fill="#8a5cc2"/></svg></div>Labeled frame</li><li><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Training loss that falls over time"><polyline points="14.0,24.0 15.7,54.9 17.5,59.3 19.2,65.4 20.9,72.3 22.7,78.2 24.4,82.8 26.2,85.4 27.9,91.3 29.6,92.1 31.4,95.7 33.1,100.3 34.8,102.6 36.6,106.7 38.3,110.7 40.1,110.3 41.8,113.2 43.5,115.4 45.3,113.5 47.0,118.2 48.7,122.7 50.5,122.7 52.2,124.2 54.0,128.0 55.7,127.6 57.4,122.7 59.2,131.2 60.9,133.6 62.6,131.7 64.4,139.9 66.1,140.3 67.9,131.8 69.6,139.5 71.3,138.0 73.1,146.0 74.8,143.9 76.5,141.1 78.3,145.4 80.0,142.8 81.8,145.2 83.5,148.0 85.2,142.3 87.0,149.3 88.7,145.6 90.4,149.2 92.2,146.6 93.9,137.5 95.7,150.8 97.4,153.6 99.1,144.3 100.9,152.8 102.6,156.3 104.3,158.0 106.1,154.6 107.8,158.1 109.6,156.1 111.3,158.7 113.0,155.3 114.8,151.7 116.5,148.9 118.2,160.8 120.0,163.0 121.7,157.9 123.5,163.6 125.2,165.6 126.9,166.6 128.7,166.9 130.4,165.9 132.1,166.7 133.9,166.3 135.6,157.7 137.4,166.4 139.1,168.7 140.8,165.7 142.6,168.3 144.3,166.6 146.0,170.2 147.8,169.0 149.5,169.9 151.3,168.0 153.0,168.9 154.7,169.7 156.5,170.5 158.2,168.0 159.9,169.6 161.7,170.7 163.4,171.1 165.2,171.8 166.9,172.3 168.6,171.9 170.4,164.0 172.1,168.0 173.8,171.4 175.6,173.7 177.3,167.6 179.1,171.7 180.8,173.0 182.5,174.0 184.3,171.1 186.0,170.7" fill="none" stroke="#cc6199" stroke-width="3"/></svg></div>Training</li><li><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Video frame with tracked keypoints"><image href="../assets/img/arena.jpg" width="200" height="200"/><line x1="153.8" y1="162.9" x2="154.6" y2="157.8" stroke="#fff" stroke-width="1.1"/><line x1="153.8" y1="162.9" x2="160.4" y2="160.2" stroke="#fff" stroke-width="1.1"/><line x1="154.6" y1="157.8" x2="161.0" y2="148.6" stroke="#fff" stroke-width="1.1"/><line x1="160.4" y1="160.2" x2="161.0" y2="148.6" stroke="#fff" stroke-width="1.1"/><line x1="161.0" y1="148.6" x2="162.6" y2="136.2" stroke="#fff" stroke-width="1.1"/><circle cx="153.8" cy="162.9" r="2.4" fill="#e2465f"/><circle cx="154.6" cy="157.8" r="2.4" fill="#fdb535"/><circle cx="160.4" cy="160.2" r="2.4" fill="#fdb535"/><circle cx="161.0" cy="148.6" r="2.4" fill="#00a0d2"/><circle cx="162.6" cy="136.2" r="2.4" fill="#8a5cc2"/></svg></div>Tracked frame</li><li><div class="pic"><svg viewBox="0 0 200 200" role="img" aria-label="Path of the mouse over five minutes"><path d="M107.1 92.6 L105.6 89.1 L103.8 85.4 L105.6 82.4 L107.3 80.4 L109.1 78.1 L109.4 76.9 L106.0 76.8 L107.2 72.2 L112.4 64.5 L113.5 58.8 L113.6 57.8 L116.4 50.2 L118.8 45.9 L119.0 46.5 L130.0 40.7 L132.2 39.2 L142.2 40.0 L153.2 42.1 L151.5 38.6 L148.1 40.2 L158.3 47.5 L161.5 59.1 L164.2 66.2 L164.7 68.7 L164.7 67.7 L164.7 68.4 L164.6 67.6 L164.4 77.1 L164.5 86.4 L165.8 99.1 L164.9 115.7 L162.9 133.6 L161.8 151.5 L162.0 150.5 L162.1 150.2 L158.4 152.6 L150.1 157.3 L144.4 154.4 L131.1 152.8 L112.1 149.6 L86.3 147.5 L59.7 146.4 L50.8 149.1 L44.3 156.3 L49.5 153.9 L49.4 154.5 L47.7 155.3 L46.4 156.9 L48.5 155.3 L43.6 148.9 L38.4 138.9 L33.7 120.0 L35.0 121.0 L34.9 121.3 L35.0 113.2 L37.9 106.4 L48.2 100.3 L46.8 100.8 L54.6 80.1 L64.2 56.8 L68.9 47.8 L77.6 47.0 L101.0 41.2 L120.1 35.3 L134.2 36.8 L151.4 41.1 L153.7 42.4 L159.0 53.3 L161.1 70.6 L158.1 89.5 L158.0 115.3 L159.5 134.7 L164.4 148.3 L163.1 146.8 L162.9 146.7 L162.9 144.1 L162.7 144.3 L158.1 151.7 L147.3 158.1 L125.0 161.2 L105.4 163.7 L89.3 165.5 L84.6 165.7 L78.0 165.9 L76.6 165.2 L64.1 151.5 L47.5 130.8 L36.3 112.6 L36.0 92.1 L34.7 59.0 L34.8 47.7 L34.7 49.1 L45.5 40.8 L44.9 42.9 L42.8 44.1 L40.6 42.5 L41.6 44.1 L42.4 44.9 L55.2 38.9 L68.5 37.4 L91.1 38.8 L112.1 37.8 L121.3 36.6 L118.1 37.1 L116.4 36.3 L114.1 36.9 L113.4 37.0 L118.0 37.1 L130.4 39.4 L139.2 41.5 L154.1 47.0 L153.9 51.7 L157.1 61.6 L155.1 61.5 L146.2 79.1 L136.1 97.6 L126.5 120.8 L120.1 143.8 L118.4 153.1 L123.1 155.7 L138.0 162.1 L149.5 161.5 L143.6 160.7 L142.7 160.6 L147.1 163.1 L145.4 161.9 L141.3 159.5 L137.7 156.9 L135.0 159.3 L120.2 162.3 L119.2 161.7 L119.5 161.5 L107.3 162.8 L84.3 159.2 L63.8 160.9 L48.9 163.7 L52.9 161.5 L43.0 147.7 L36.6 126.4 L36.6 104.2 L37.8 80.9 L38.4 52.4 L37.6 52.9 L37.4 52.5 L46.0 46.3 L63.9 38.3 L83.6 35.4 L93.6 34.4 L117.1 33.4 L127.3 35.2 L136.7 37.3 L140.7 35.5 L153.2 34.1 L150.5 34.2 L149.5 34.6 L149.9 35.0 L151.4 43.3 L150.5 40.3 L144.0 50.8 L144.2 48.8 L136.7 48.6 L138.6 47.8 L135.3 45.1 L133.5 40.9 L135.6 41.4 L135.9 41.6 L137.3 42.1 L135.4 41.4 L127.6 40.2 L123.7 39.1 L124.1 38.3 L124.2 38.7 L120.5 39.7 L119.1 42.1 L122.2 43.7 L126.2 48.0 L136.0 51.7 L150.3 54.0 L150.9 52.8 L151.6 51.5 L150.8 51.8 L152.8 53.5 L157.5 55.6 L160.4 61.4 L163.4 72.7 L163.0 69.5 L163.6 72.8 L164.4 73.0 L163.5 74.6 L160.6 87.4 L161.2 89.4 L163.5 111.0 L164.2 136.2 L164.2 150.8 L158.5 149.4 L154.0 152.4 L157.2 150.8 L157.6 152.7 L157.4 152.7 L156.3 150.7 L156.1 151.5 L152.3 151.2 L155.0 150.8 L151.5 145.7 L147.2 137.9 L148.6 139.3 L145.9 139.4 L137.1 125.5 L138.3 103.4 L141.6 89.1 L143.8 65.4 L146.2 46.1 L144.4 50.3 L133.4 40.9 L121.5 38.1 L101.7 37.5 L79.6 36.5 L58.6 37.1 L47.0 35.5 L52.3 37.1 L53.3 36.8 L49.1 43.0 L48.2 43.7 L54.7 45.9 L59.7 48.2 L60.7 47.4 L61.3 45.7 L57.9 48.9 L55.6 50.2 L55.5 51.0 L54.4 52.0 L54.3 51.5 L54.2 51.5 L53.8 52.2 L54.1 51.9 L54.0 52.1 L53.6 52.1 L53.9 51.5 L65.9 57.5 L83.7 63.9 L100.0 76.7 L100.7 77.4 L105.8 83.7 L124.5 103.6 L143.2 123.3 L157.5 139.1 L157.0 145.7 L150.7 155.7 L150.2 156.4 L152.7 152.7 L150.8 153.1 L151.8 152.3 L152.4 153.9 L153.4 156.2 L152.9 155.4 L153.9 156.3 L157.6 158.4 L158.0 158.3 L157.6 158.4 L158.0 159.6 L158.5 160.0 L159.6 161.1 L166.3 162.9 L154.4 159.2 L149.9 159.7 L145.6 157.8 L146.4 155.4 L153.6 146.5 L153.5 145.2 L153.0 146.4 L153.1 146.2 L158.0 147.6 L159.0 147.8 L152.5 151.1 L153.2 150.8 L148.1 146.6 L147.9 146.5 L147.6 146.5 L146.2 147.7 L118.3 148.8 L92.5 157.5 L74.4 163.8 L50.5 163.1 L45.6 159.4 L38.0 144.5 L35.3 124.1 L34.2 99.3 L34.3 84.5 L34.3 77.8 L34.4 53.3 L39.1 53.9 L37.3 51.0 L37.5 53.6 L36.2 55.0 L37.1 56.5 L40.4 59.6 L44.0 56.5 L40.7 51.1 L41.3 47.6 L32.7 46.8 L36.9 49.1 L45.3 42.9 L48.7 43.0 L53.2 50.4 L52.8 51.7 L66.2 50.5 L82.0 42.7 L84.0 42.5 L83.7 42.9 L91.1 40.7 L112.4 37.8 L141.3 34.9 L154.7 33.5 L155.2 33.9 L153.4 35.0 L155.1 36.2 L158.6 32.9 L155.8 34.7 L158.4 38.9 L160.6 50.7 L161.9 70.1 L164.4 88.3 L160.7 83.0 L149.7 92.4 L142.2 97.2 L141.9 93.6 L152.6 93.9 L160.4 91.7 L158.7 91.7 L160.2 87.0 L161.7 67.1 L162.4 44.4 L160.4 47.6 L159.8 44.7 L160.4 43.1 L160.6 41.3 L161.5 39.4 L161.1 42.0 L160.9 43.5 L161.5 44.1 L168.3 35.4 L163.9 39.6 L160.9 43.2 L160.1 43.4 L159.0 45.2 L158.7 45.3 L158.9 47.3 L158.8 47.1 L157.2 48.5 L157.6 49.4 L161.1 51.0 L156.8 52.7 L159.4 68.9 L157.9 67.1 L157.9 66.3 L160.2 70.5 L160.9 73.2 L160.4 71.4 L160.3 72.0 L159.9 74.7 L154.7 88.1 L142.9 117.4 L137.2 152.2 L138.9 154.9 L148.7 159.4 L157.0 162.1 L156.6 162.6 L156.5 161.5 L155.9 157.8 L155.5 155.8 L156.3 156.0 L155.7 156.8 L153.5 150.0 L147.6 128.5 L140.1 111.0 L133.2 99.5 L117.4 93.8 L95.3 90.5 L98.5 94.2 L98.7 93.4 L93.1 87.1 L83.0 75.3 L55.3 53.4 L38.2 43.3 L37.1 43.4 L37.0 42.5 L34.1 39.9 L31.7 36.0 L32.5 36.6 L33.5 37.2 L36.4 40.9 L42.5 42.2 L63.8 39.1 L67.2 40.5 L78.4 44.9 L107.9 58.1 L133.2 63.1 L152.1 54.0 L159.6 42.6 L157.4 46.6 L157.8 50.6 L159.4 56.4 L158.4 69.3 L157.6 94.6 L162.0 127.0 L163.4 153.6 L164.9 155.6 L163.5 155.1 L159.4 157.5 L153.6 159.5 L135.5 161.1 L109.7 160.8 L79.1 162.9 L53.3 162.5 L44.6 163.0 L37.8 166.3 L32.2 169.5 L41.0 167.0 L44.2 156.1 L41.7 159.3 L39.8 160.6 L39.9 161.2 L35.0 167.6 L32.0 169.9 L35.4 169.9 L39.6 163.7 L44.6 159.8 L62.6 162.8 L80.8 160.1 L91.0 161.4 L87.7 159.4 L96.9 147.2 L114.5 126.0 L137.8 115.8 L152.8 111.4 L159.7 121.2 L164.2 133.2 L166.3 146.0 L165.2 153.5 L165.4 157.4 L165.6 157.1 L173.0 164.5 L170.7 163.3 L164.7 157.8 L164.8 158.1 L163.8 157.2 L164.5 158.6 L173.6 167.8 L172.0 166.6 L170.9 162.1 L168.3 162.2 L158.1 160.8 L154.3 159.5 L143.0 146.9 L126.6 138.2 L116.4 135.3 L116.5 135.6 L98.0 142.7 L87.6 156.9 L89.6 154.7 L90.1 156.1 L92.8 157.7 L92.6 152.8 L93.2 153.2 L90.1 150.4 L93.5 149.0 L87.4 140.7 L78.4 128.3 L60.8 109.1 L44.2 101.0 L41.4 106.1 L38.1 111.7 L38.8 120.5 L40.4 128.4 L43.3 153.9 L43.0 155.6 L44.8 159.6 L54.8 162.8 L57.6 158.0 L73.9 153.8 L96.6 154.8 L119.9 147.3 L144.5 136.8 L156.6 117.2 L156.8 89.7 L154.8 64.3 L154.0 65.8 L149.7 62.2 L153.5 63.9 L153.3 64.0 L154.6 61.3 L157.9 48.1 L157.6 46.0 L153.0 43.6 L142.2 38.6 L130.7 35.7 L130.2 38.9 L130.2 41.6 L133.1 44.3 L131.0 43.8 L137.6 43.9 L135.7 51.5 L135.6 55.6 L141.4 68.4 L143.6 69.4 L135.1 84.5 L130.4 104.3 L130.7 110.7 L132.7 124.2 L131.6 123.6 L129.6 115.7 L132.9 116.2 L130.3 118.9 L125.3 121.6 L128.4 116.5 L126.1 110.8 L119.6 88.4 L115.8 63.1 L111.9 45.8 L115.3 46.8 L121.5 44.2 L135.9 49.1 L141.1 50.0 L147.9 48.2 L145.8 47.5 L144.6 47.4 L143.8 47.6 L144.1 46.8 L144.5 47.6 L149.3 49.7 L146.1 52.8 L147.2 69.6 L147.7 70.3 L159.9 86.8 L164.4 106.3 L165.1 134.4 L166.4 153.5 L163.1 152.8 L160.9 153.3 L159.7 156.6 L159.7 156.6 L161.2 154.4 L160.8 153.5 L151.0 159.2 L149.3 158.3 L149.1 159.1 L142.3 156.8 L131.9 155.7 L113.1 157.1 L89.5 163.8 L72.1 163.2 L58.2 161.1 L44.4 161.4 L42.4 162.4 L41.6 162.3 L42.5 162.3 L44.4 160.5 L43.1 158.2 L40.8 155.0 L42.2 146.6 L46.0 139.0 L40.9 132.4 L38.9 125.0 L32.6 125.4 L33.4 128.4 L37.1 130.6 L36.1 137.7 L44.5 136.8 L70.6 143.9 L91.6 151.5 L93.8 153.7 L100.8 160.8 L108.0 163.7 L127.9 163.0 L146.8 162.6 L157.7 160.4 L157.3 159.5 L157.1 158.9 L164.9 160.7 L169.5 160.6 L169.3 157.6 L163.3 164.9 L159.8 165.2 L156.3 157.9 L158.6 156.1 L154.6 152.5 L137.9 159.9 L129.4 162.9 L125.7 162.4 L114.7 163.8 L96.3 157.8 L92.4 156.8 L93.7 161.0 L95.1 170.1 L97.0 164.5 L93.9 166.1 L93.1 168.9 L93.0 161.0 L92.2 159.7 L94.7 154.9 L97.2 138.8 L101.7 110.7 L100.0 100.0 L83.3 80.2 L58.4 51.7 L43.0 42.3 L42.6 41.3 L41.1 40.1 L35.5 37.2 L31.1 35.7 L32.0 35.8 L37.1 38.8 L39.8 38.8 L45.2 35.8 L48.6 38.1 L69.3 38.1 L77.9 39.4 L83.1 37.5 L96.4 45.0 L118.2 54.4 L143.3 63.7 L149.6 66.2 L149.2 64.3 L150.2 61.0 L157.2 43.1 L158.6 43.5 L160.5 38.8 L161.8 40.0 L161.1 44.0 L157.6 46.6 L151.1 44.8 L135.5 40.1 L138.5 39.0 L141.9 38.4 L141.9 46.6 L138.9 49.5 L135.5 52.0 L143.1 64.8 L156.5 77.6 L155.4 77.9 L167.9 76.1 L169.6 75.1 L155.2 75.5 L152.5 74.4 L148.0 74.5 L149.3 72.4 L148.3 60.9 L143.8 45.1 L145.8 47.8 L145.0 47.3 L138.2 44.5 L136.6 44.6 L130.1 43.9 L130.6 44.7 L128.0 58.5 L125.3 71.9 L119.7 94.6 L124.8 121.0 L126.5 128.0 L125.5 146.0 L125.0 147.7 L125.3 146.9 L125.4 150.9 L122.0 154.4 L122.2 150.9 L116.1 150.9 L88.6 150.2 L62.9 152.7 L45.4 154.2 L41.3 159.1 L40.2 159.7 L38.9 160.2 L38.5 159.7 L37.3 158.1 L42.6 160.0 L44.8 161.4 L41.1 159.7 L38.2 161.1 L38.5 161.1 L38.7 161.1 L38.3 161.3 L38.5 161.2 L38.9 160.8 L42.1 158.1 L40.7 159.5 L40.8 159.8 L40.5 159.9 L42.8 157.8 L42.0 157.9 L41.0 159.0 L41.0 158.6 L40.2 159.5 L40.8 159.0 L41.1 159.3 L41.6 158.7 L40.5 160.2 L41.7 158.1 L41.0 159.1 L57.1 149.7 L63.7 145.4 L60.3 145.8 L55.5 128.5 L47.1 101.7 L36.0 74.5 L36.1 67.9 L35.9 51.6 L35.3 45.6 L34.4 43.6 L34.3 45.1 L38.2 36.2 L35.8 38.7 L31.8 35.4 L36.1 39.5 L41.7 47.7 L44.2 52.4 L44.9 53.7 L44.2 53.7 L43.6 50.6 L45.1 52.2 L52.9 44.9 L62.2 49.3 L74.1 58.8 L98.5 78.0 L102.7 82.4 L107.3 97.5 L118.1 132.8 L124.3 154.6 L123.4 154.8 L123.1 151.4 L133.7 157.9 L153.9 163.4 L156.7 163.0 L158.7 163.6 L155.6 162.7 L152.5 161.5 L151.8 164.1 L149.2 157.1" fill="none" stroke="#00a0d2" stroke-width=".9"/></svg></div>Path of the recording</li></ol>
+<ol>
+<li><strong>Select frames.</strong> BehaveAgent looks at many candidate frames and keeps a set that covers different postures, places and times.</li>
+<li><strong>Label.</strong> NEUROSAM or SAM 2.1 outlines the animal, and the labeling backend places the keypoints on an enlarged crop. The labeled frames are called <em>anchors</em> in the app.</li>
+<li><strong>Review.</strong> You can correct the labels before training.</li>
+<li><strong>Train.</strong> Two networks are trained: a detector that finds the center of each animal, and a pose network that places the keypoints within a crop around it.</li>
+<li><strong>Refine (optional).</strong> The model is applied once, the frames it handles worst are labeled, and it is trained again.</li>
+<li><strong>Track.</strong> The model runs on every frame. A linker connects the detections over time, keeps animals apart and fills short gaps.</li>
+</ol>
+<h2 id="tracking-ask-for-tracking">Ask for tracking<a class="hash" href="#tracking-ask-for-tracking" aria-label="Link to this section">#</a></h2>
+<p>Name the animal, the points and the number of frames to label. For example:</p>
+<div class="code ask"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre><code>Track the mouse in all videos. Label 40 frames with nose, both ears (interchangeable), body center and tail base. Show me the labels before you train.</code></pre></div>
+<p>For several animals or objects, say how many there are and what each one is:</p>
+<div class="code ask"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre><code>Track two mice, one black and one white, with nose, body center and tail base.
+Also track the center of the robot.</code></pre></div>
+<h3 id="tracking-how-many-frames-to-label">How many frames to label<a class="hash" href="#tracking-how-many-frames-to-label" aria-label="Link to this section">#</a></h3>
+<p>The default is 40 frames for one training, divided over all recordings that share a model. In the <a href="tutorial-open-field.html">tutorial</a>, 25 frames were enough for a dark mouse on a light floor.</p>
+<p>Label more frames when the lighting changes, the animal is often hidden, several animals touch, or the points are hard to see. Set the number in your request, under <strong>Target anchor count</strong> in the settings, or in the terminal:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set tracking/target_anchor_count 60</code></pre></div>
+<p>It helps more to label frames that show the difficult moments than to add many similar ones.</p>
+<h2 id="tracking-points-that-look-alike">Points that look alike<a class="hash" href="#tracking-points-that-look-alike" aria-label="Link to this section">#</a></h2>
+<p>Some body parts look the same, for example the two ears from above. If a model is told to separate them, it learns contradictions, because no picture shows which one is which. Tell BehaveAgent that such points are interchangeable:</p>
+<div class="code ask"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre><code>Label nose, both ears (interchangeable), body center and tail base.</code></pre></div>
+<p>The two points then receive names that end in <code>a</code> and <code>b</code>. Within one recording, each name follows the same ear over time. The names do not mean left and right, and <code>a</code> can be the left ear in one recording and the right ear in the next.</p>
+<p>Do not group points with a different meaning, such as a foreleg and a hindleg. To compute left and right, derive the side from the direction from tail base to nose.</p>
+<p>If you say nothing, BehaveAgent compares the names and positions of your labels and decides by itself. Look at <code>unordered_keypoint_groups</code> in the <a href="files.html#files-tracking-files">tracking summary</a> to see what it chose.</p>
+<h2 id="tracking-reuse-a-model">Reuse a model<a class="hash" href="#tracking-reuse-a-model" aria-label="Link to this section">#</a></h2>
+<p>BehaveAgent saves each trained model in the library. When a new study fits, it shows a preview on your recordings and offers three choices.</p>
+<figure><button class="shot" type="button" aria-label="Enlarge the picture"><img src="../assets/img/card-reuse.webp" width="1266" height="808" alt="A saved model with a preview on the new recording." loading="lazy" style="max-width:min(100%,740px)"></button><figcaption><b>Figure 1.</b> A saved model with a preview on the new recording.</figcaption></figure>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Choice</th>
+<th>When to use it</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Use</strong></td>
+<td>Same camera position, lighting, animal and points, and the preview looks right</td>
+</tr>
+<tr>
+<td><strong>Fine-tune</strong></td>
+<td>Similar recordings, but the preview shows errors. A few new labels are added to the earlier ones</td>
+</tr>
+<tr>
+<td><strong>Train fresh</strong></td>
+<td>Different view, species or points</td>
+</tr>
+</tbody>
+</table></div>
+<p>You can also answer in words, for example <code>fine-tune model 2</code> or <code>train fresh</code>.</p>
+<p>When you fine-tune, BehaveAgent also trains on the labeled frames of the models it descends from, up to 20 recordings, and starts from the earlier weights. If you keep a recording for validation, make sure that it is not part of this history.</p>
+<h2 id="tracking-several-animals">Several animals<a class="hash" href="#tracking-several-animals" aria-label="Link to this section">#</a></h2>
+<p>The linker predicts where each animal will be and assigns the detections to the closest prediction. When two animals merge into one detection, one track continues and the other pauses until its animal is seen again at a separate place.</p>
+<p>A track number is an estimate of identity. After a long contact, two tracks can be exchanged. Before you report values for individual animals:</p>
+<ul>
+<li>watch the start and end of each long contact,</li>
+<li>look at tracks that stop or restart,</li>
+<li>use a visible mark, such as fur color or a tag, and name it in the request.</li>
+</ul>
+<p>NEUROSAM masks help to keep animals apart in close contact. See <a href="segmentation.html">Segmentation</a>.</p>
+<h2 id="tracking-small-animals">Small animals<a class="hash" href="#tracking-small-animals" aria-label="Link to this section">#</a></h2>
+<p>If an animal is only a few pixels wide, turn on super-resolution. It enlarges the crop before labeling. It needs the <a href="installation.html#installation-optional-components">optional installation</a>.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set tracking/use_superresolution_for_grounding true</code></pre></div>
+<h2 id="tracking-validation-during-training">Validation during training<a class="hash" href="#tracking-validation-during-training" aria-label="Link to this section">#</a></h2>
+<p>By default all labeled frames are used for training. To measure the error on frames the model has not seen, hold some of them back:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set tracking/training_validation_mode holdout
+/settings set tracking/training_validation_fraction 0.2</code></pre></div>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Mode</th>
+<th>What it does</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>none</code></td>
+<td>Trains on all labeled frames</td>
+</tr>
+<tr>
+<td><code>holdout</code></td>
+<td>Keeps 20% of the frames for validation and selects the best version of the model with them</td>
+</tr>
+<tr>
+<td><code>kfold</code></td>
+<td>Repeats the training with different splits to estimate the error. It takes longer and does not change the final model</td>
+</tr>
+</tbody>
+</table></div>
+<p>Frames from the same recording resemble each other. To know how well a model works on new recordings, test it on recordings that were not used for training.</p>
+<h2 id="tracking-read-the-tracks-in-python">Read the tracks in Python<a class="hash" href="#tracking-read-the-tracks-in-python" aria-label="Link to this section">#</a></h2>
+<p>The agent works with the tracks in Python, and you can do the same. Each tracked recording has a coordinate file with one row per frame:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code><span class="kw">import</span> numpy <span class="kw">as</span> np
+
+raw = np.load(<span class="st">"</span><span class="st">Mouse_1_condition_A_..._raw.npy</span><span class="st">"</span>)   <span class="cm"># frames x (points * 2)</span>
+xy = raw.reshape(len(raw), -1, 2)                  <span class="cm"># frames x points x (x, y)</span>
+nose = xy[:, 0]                                    <span class="cm"># order as in metadata.json</span></code></pre></div>
+<p>Coordinates are in pixels from the top left corner of the video. Missing points are <code>NaN</code>. The order of the points is stored as <code>labels</code> in <code>metadata.json</code> in the same folder.</p>
+<p>If you ask the agent to run code, it can load a recording with its details:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code><span class="kw">for</span> d in list_tracking_datasets():
+    print(d[<span class="st">"</span><span class="st">id</span><span class="st">"</span>])
+
+data = load_tracking_dataset(dataset_id, include_interpolated_mask=<span class="kw">True</span>)
+xy = data[<span class="st">"</span><span class="st">coords_3d</span><span class="st">"</span>]             <span class="cm"># frames x points x 2</span>
+fps = data[<span class="st">"</span><span class="st">fps</span><span class="st">"</span>]
+labels = data[<span class="st">"</span><span class="st">labels</span><span class="st">"</span>]
+filled = data[<span class="st">"</span><span class="st">interpolated_mask</span><span class="st">"</span>] <span class="cm"># True where a point was missing or filled</span></code></pre></div>
+<h3 id="tracking-measured-and-filled-points">Measured and filled points<a class="hash" href="#tracking-measured-and-filled-points" aria-label="Link to this section">#</a></h3>
+<p>Short gaps are filled from neighboring frames or from the body shape. The mask above shows where. Leave filled points out if your measure needs direct observations. A high confidence value does not prove that a point is on the correct side or belongs to the correct animal.</p>
+<h2 id="tracking-repeat-a-training-run">Repeat a training run<a class="hash" href="#tracking-repeat-a-training-run" aria-label="Link to this section">#</a></h2>
+<p>A second training on the same labels gives a similar model, but not an identical one, because GPU computations vary. To reproduce a result exactly, keep the trained model from the library and apply it again. For controlled comparisons, the repository describes <a href="https://github.com/alms93/BehaveAgent/blob/main/docs/pose-tracking.md">deterministic training</a>.</p>
+<h2 id="tracking-advanced-settings">Advanced settings<a class="hash" href="#tracking-advanced-settings" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Default</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tracking/roi_pose_backbone</code></td>
+<td><code>efficientnet_v2_s</code></td>
+<td>Network behind the pose model. <code>mobilenet_v3_large</code> is faster and <code>convnext_small</code> is larger</td>
+</tr>
+<tr>
+<td><code>tracking/iterative_refinement_enabled</code></td>
+<td><code>false</code></td>
+<td>Labels the most difficult frames after the first tracking and trains again</td>
+</tr>
+<tr>
+<td><code>tracking/iterative_refinement_rounds</code></td>
+<td><code>1</code></td>
+<td>Number of such rounds, up to 3</td>
+</tr>
+<tr>
+<td><code>tracking/fine_tune_pool_lineage_anchors</code></td>
+<td><code>true</code></td>
+<td>Uses the labels of earlier models when you fine-tune</td>
+</tr>
+<tr>
+<td><code>tracking/model_reuse_max_candidates</code></td>
+<td><code>3</code></td>
+<td>Number of saved models that are offered</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="settings-reference.html#settings-reference-tracking">settings reference</a> has the full list. The variable <code>BEHAVEAGENT_POSE_BATCH_SIZE</code> (default 16) sets the number of frames per training step. Lower it if the <a href="troubleshooting.html#troubleshooting-cuda-memory">GPU runs out of memory</a>.</p><nav class="next" aria-label="Previous and next page"><a href="cli.html">Previous: Command line</a><a href="segmentation.html">Next: Segmentation</a></nav></div><aside class="toc" aria-label="On this page"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div><ul><li><a href="#tracking-how-it-works">How it works</a></li><li><a href="#tracking-ask-for-tracking">Ask for tracking</a></li><li class=sub><a href="#tracking-how-many-frames-to-label">How many frames to label</a></li><li><a href="#tracking-points-that-look-alike">Points that look alike</a></li><li><a href="#tracking-reuse-a-model">Reuse a model</a></li><li><a href="#tracking-several-animals">Several animals</a></li><li><a href="#tracking-small-animals">Small animals</a></li><li><a href="#tracking-validation-during-training">Validation during training</a></li><li><a href="#tracking-read-the-tracks-in-python">Read the tracks in Python</a></li><li class=sub><a href="#tracking-measured-and-filled-points">Measured and filled points</a></li><li><a href="#tracking-repeat-a-training-run">Repeat a training run</a></li><li><a href="#tracking-advanced-settings">Advanced settings</a></li></ul></aside></article></main></div><footer class="foot"><div class="wrap">
+<div><h2>Cite BehaveAgent</h2><p>Aljović A, Lin Z, Wang W, et al. An autonomous AI agent for universal behavior analysis. bioRxiv (2025). <a href="https://doi.org/10.1101/2025.05.15.653585">doi.org/10.1101/2025.05.15.653585</a></p></div>
+<div><h2>Documentation</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="commands.html">Commands</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/alms93/BehaveAgent">Source code on GitHub</a></li><li><a href="https://github.com/alms93/BehaveAgent/issues">Report a problem</a></li><li><a href="citation.html">Cite and license</a></li></ul></div>
+</div></footer>
+<dialog id="search" aria-label="Search the documentation"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><ul id="hits"></ul></dialog>
+<dialog id="zoom" aria-label="Enlarged picture"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></dialog>
+<template id="mouse-svg"><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></template>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/figures.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

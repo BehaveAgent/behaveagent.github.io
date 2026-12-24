@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Architecture, BehaveAgent documentation</title>
+<meta name="claude:search" content="This page follows one measurement through the software: the time an animal spends in the center of an arena. It is meant for readers who want to verify how a result is produced, and for developers.">
+<meta name="description" content="This page follows one measurement through the software: the time an animal spends in the center of an arena. It is meant for readers who want to verify how a result is produced, and for developers.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="" data-build="pages" data-root="../">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="bar">
+<a class="brand" href="../index.html"><span class="logo"><img src="../assets/img/logo.png" width="42" height="42" alt=""><i class="lid"></i></span>BehaveAgent</a>
+<nav aria-label="Main"><a class="long" href="installation.html">Documentation</a><a class="long" href="troubleshooting.html">Troubleshooting</a><a class="long" href="https://github.com/alms93/BehaveAgent">GitHub</a></nav>
+<button class="find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="icon" id="lamp" type="button"><svg class="moon" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M18.800 13.900A8.300 8.300 0 0 1 8.100 3.200a8.300 8.300 0 1 0 10.700 10.700z"/></svg><svg class="sun" viewBox="0 0 22 22" aria-hidden="true" hidden><circle cx="11" cy="11" r="4.200" fill="currentColor"/><path d="M11 1.500v3M11 17.500v3M1.500 11h3M17.500 11h3M4.300 4.300l2.100 2.100M15.600 15.600l2.100 2.100M4.300 17.700l2.100-2.100M15.600 6.400l2.100-2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="progress"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div></div><div class="docs"><nav class="side" aria-label="Documentation"><button class="menu" type="button" aria-expanded="false">All pages</button><div class="links"><h2>Get started</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="models.html">Connect models</a></li><li><a href="data.html">Add your data</a></li></ul><h2>Tutorial</h2><ul><li><a href="tutorial-open-field.html">Compare groups in the open field</a></li></ul><h2>Guides</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html">Command line</a></li><li><a href="tracking.html">Pose tracking</a></li><li><a href="segmentation.html">Segmentation</a></li><li><a href="electrophysiology.html">Electrophysiology</a></li><li><a href="learning.html">Learning and libraries</a></li><li><a href="discovery.html">Discovery</a></li><li><a href="checking.html">Check an analysis</a></li></ul><h2>Reference</h2><ul><li><a href="commands.html">Commands</a></li><li><a href="settings-reference.html">Settings</a></li><li><a href="files.html">Files and outputs</a></li><li><a href="privacy.html">Data and privacy</a></li><li><a href="glossary.html">Glossary</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><h2>Project</h2><ul><li><a href="architecture.html" aria-current=page>Architecture</a></li><li><a href="development.html">Development</a></li><li><a href="citation.html">Cite and license</a></li></ul></div></nav><main id="main"><article class="page" id="architecture"><div class="text"><h1>Architecture</h1>
+<p>This page follows one measurement through the software: the time an animal spends in the center of an arena. It is meant for readers who want to verify how a result is produced, and for developers.</p>
+<div class="arch"><svg viewBox="0 0 860 392" font-family="var(--sans)" font-size="16" role="img" aria-label="Structure of BehaveAgent. The desktop app and the terminal share one session. The agent calls a language model and four kinds of tools. Tools write to the experiment folder and use the shared libraries."><defs><marker id="tip" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0L8 4 0 8z" fill="var(--ink)"/></marker></defs><rect x="0" y="30" width="150" height="62" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="75.0" y="66.0" text-anchor="middle" font-weight="700" fill="var(--ink)">Desktop app</text><rect x="0" y="122" width="150" height="62" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="75.0" y="158.0" text-anchor="middle" font-weight="700" fill="var(--ink)">Terminal</text><rect x="212" y="62" width="164" height="90" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="294.0" y="93.0" text-anchor="middle" font-weight="700" fill="var(--ink)">Session</text><text x="294.0" y="113.0" text-anchor="middle" fill="var(--ink)" font-size="14.5">conversation, settings,</text><text x="294.0" y="133.0" text-anchor="middle" fill="var(--ink)" font-size="14.5">queue, reviews</text><rect x="440" y="62" width="170" height="90" rx="8" fill="var(--fill)" stroke="none"/><text x="525.0" y="93.0" text-anchor="middle" font-weight="700" fill="var(--on)">Agent</text><text x="525.0" y="113.0" text-anchor="middle" fill="var(--on)" font-size="14.5">plans, calls tools,</text><text x="525.0" y="133.0" text-anchor="middle" fill="var(--on)" font-size="14.5">reads results</text><rect x="682" y="62" width="178" height="90" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="771.0" y="93.0" text-anchor="middle" font-weight="700" fill="var(--ink)">Language model</text><text x="771.0" y="113.0" text-anchor="middle" fill="var(--ink)" font-size="14.5">OpenAI, Anthropic,</text><text x="771.0" y="133.0" text-anchor="middle" fill="var(--ink)" font-size="14.5">Google, Codex, Ollama</text><path d="M150 61 L206 92" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><path d="M150 153 L206 122" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><path d="M376 107 L434 107" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><path d="M610 98 L676 98" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><path d="M682 118 L616 118" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><rect x="0" y="226" width="203" height="58" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="101.5" y="250.5" text-anchor="middle" font-weight="700" fill="var(--ink)">Labeling</text><text x="101.5" y="270.5" text-anchor="middle" fill="var(--ink)" font-size="14.5">keypoints on frames</text><path d="M101 202 V220" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><rect x="219" y="226" width="203" height="58" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="320.5" y="250.5" text-anchor="middle" font-weight="700" fill="var(--ink)">Pose tracking</text><text x="320.5" y="270.5" text-anchor="middle" fill="var(--ink)" font-size="14.5">train and apply</text><path d="M320 202 V220" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><rect x="438" y="226" width="203" height="58" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="539.5" y="250.5" text-anchor="middle" font-weight="700" fill="var(--ink)">Segmentation</text><text x="539.5" y="270.5" text-anchor="middle" fill="var(--ink)" font-size="14.5">NEUROSAM, SAM 2.1</text><path d="M539 202 V220" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><rect x="657" y="226" width="203" height="58" rx="8" fill="var(--soft)" stroke="var(--line)"/><text x="758.5" y="250.5" text-anchor="middle" font-weight="700" fill="var(--ink)">Python</text><text x="758.5" y="270.5" text-anchor="middle" fill="var(--ink)" font-size="14.5">measures, statistics</text><path d="M758 202 V220" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><path d="M525 152 V202 M101 202 H759" fill="none" stroke="var(--ink)" stroke-width="1.6"/><rect x="0" y="332" width="422" height="58" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="211.0" y="356.5" text-anchor="middle" font-weight="700" fill="var(--ink)">Experiment folder</text><text x="211.0" y="376.5" text-anchor="middle" fill="var(--ink)" font-size="14.5">recordings, tracks, code, results, logs</text><rect x="438" y="332" width="422" height="58" rx="8" fill="var(--bg)" stroke="var(--line)"/><text x="649.0" y="356.5" text-anchor="middle" font-weight="700" fill="var(--ink)">Shared libraries</text><text x="649.0" y="376.5" text-anchor="middle" fill="var(--ink)" font-size="14.5">models, definitions, skills, protocols, methods</text><path d="M211 288 V326" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)"/><path d="M649 326 V290" fill="none" stroke="var(--ink)" stroke-width="1.6" marker-end="url(#tip)" marker-start="url(#tip)"/></svg></div>
+<h2 id="architecture-from-a-request-to-an-experiment">From a request to an experiment<a class="hash" href="#architecture-from-a-request-to-an-experiment" aria-label="Link to this section">#</a></h2>
+<p>The terminal and the desktop app are two front ends for the same agent. Both use <code>core/session_runtime.py</code> for the active experiment, the conversation and the saved state.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Part</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Start</td>
+<td><code>behaveagent</code>, <code>behaveagent_cli/__main__.py</code>, <code>behaveagent_qt/main.py</code></td>
+</tr>
+<tr>
+<td>Files of an experiment</td>
+<td><code>core/experiment_data.py</code>, <code>core/artifact_paths.py</code></td>
+</tr>
+<tr>
+<td>One turn of the agent, reviews and Discovery</td>
+<td><code>core/agent_runtime.py</code></td>
+</tr>
+<tr>
+<td>Messages, model calls and tools</td>
+<td><code>graph.py</code>, <code>tools/registry.py</code></td>
+</tr>
+<tr>
+<td>Codex sessions</td>
+<td><code>core/codex_runtime.py</code></td>
+</tr>
+<tr>
+<td>Settings</td>
+<td><code>core/runtime_settings.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>The prompts and the descriptions of the tools are part of the behavior of the agent. <a href="development.html#development-export-the-prompts">Export them</a> to read them in one document.</p>
+<h2 id="architecture-from-a-video-to-labeled-frames">From a video to labeled frames<a class="hash" href="#architecture-from-a-video-to-labeled-frames" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Question</th>
+<th>File</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Which points belong to which object?</td>
+<td><code>core/tracking_schema.py</code></td>
+</tr>
+<tr>
+<td>Is there a model that can be reused?</td>
+<td><code>tools/interactive/model_decisions.py</code>, <code>model_reuse.py</code>, <code>tracking_model_library.py</code></td>
+</tr>
+<tr>
+<td>How are points placed?</td>
+<td><code>tools/interactive/sparse_grounding.py</code>, <code>paintpoint_grounder.py</code></td>
+</tr>
+<tr>
+<td>Which frames go to review?</td>
+<td><code>tools/interactive/anchor_preparation.py</code></td>
+</tr>
+<tr>
+<td>How do corrections reach the training?</td>
+<td><code>core/review_queue.py</code>, <code>tools/interactive/tracking_review.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="architecture-from-labels-to-tracks">From labels to tracks<a class="hash" href="#architecture-from-labels-to-tracks" aria-label="Link to this section">#</a></h2>
+<p>The folder <code>tools/interactive/behaveagent_pose/</code> contains the pose models.</p>
+<ol>
+<li><strong>Training.</strong> <code>detector_training.py</code> trains the detector that finds the center of each animal. <code>crop_pose.py</code> trains the network that places the keypoints. <code>training.py</code> records each step, the learning rate and the choice of the final version.</li>
+<li><strong>Tracking.</strong> <code>detector.py</code> and <code>crop_inference.py</code> produce the detections. <code>assignment.py</code> and <code>linker.py</code> connect them over time. <code>unordered_slots.py</code> assigns points that look alike. <code>refinement.py</code> marks filled points.</li>
+<li><strong>Output.</strong> <code>tools/interactive/tracking_outputs.py</code> names and writes the files.</li>
+</ol>
+<p>Masks come from <code>tools/interactive/video_segment_tool.py</code> and the <code>neurosam/</code> folder.</p>
+<h2 id="architecture-from-a-track-to-a-result">From a track to a result<a class="hash" href="#architecture-from-a-track-to-a-result" aria-label="Link to this section">#</a></h2>
+<p><code>core/artifact_registry.py</code> lists all inputs and outputs of an experiment. The analysis code asks <code>core/analysis_sdk.py</code> for a recording and receives coordinates, names of the points and the frame rate. <code>core/repl.py</code> runs the code and saves it. <code>core/repl_results.py</code> stores the facts and tables that the agent reports.</p>
+<h2 id="architecture-discovery">Discovery<a class="hash" href="#architecture-discovery" aria-label="Link to this section">#</a></h2>
+<p><code>core/discovery.py</code> runs a Discovery session. The folder <code>core/_discovery/</code> has one file for each kind of decision.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Stage</th>
+<th>Files</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Roles and answers</td>
+<td><code>config.py</code>, <code>prompts.py</code>, <code>schemas.py</code></td>
+</tr>
+<tr>
+<td>Survey and available measures</td>
+<td><code>surveys.py</code>, <code>preflight.py</code>, <code>definitions.py</code></td>
+</tr>
+<tr>
+<td>Plan and run analyses</td>
+<td><code>rounds.py</code>, <code>scheduling.py</code>, <code>budget.py</code></td>
+</tr>
+<tr>
+<td>Judge evidence, stop and resume</td>
+<td><code>evidence.py</code>, <code>closure.py</code>, <code>checkpoints.py</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Each analysis runs in its own process (<code>core/discovery_analysis_worker.py</code>), so that a failure does not end the run.</p>
+<p>The repository contains a longer version with links to each file: <a href="https://github.com/alms93/BehaveAgent/blob/main/docs/architecture.md">docs/architecture.md</a>.</p><nav class="next" aria-label="Previous and next page"><a href="troubleshooting.html">Previous: Troubleshooting</a><a href="development.html">Next: Development</a></nav></div><aside class="toc" aria-label="On this page"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div><ul><li><a href="#architecture-from-a-request-to-an-experiment">From a request to an experiment</a></li><li><a href="#architecture-from-a-video-to-labeled-frames">From a video to labeled frames</a></li><li><a href="#architecture-from-labels-to-tracks">From labels to tracks</a></li><li><a href="#architecture-from-a-track-to-a-result">From a track to a result</a></li><li><a href="#architecture-discovery">Discovery</a></li></ul></aside></article></main></div><footer class="foot"><div class="wrap">
+<div><h2>Cite BehaveAgent</h2><p>Aljović A, Lin Z, Wang W, et al. An autonomous AI agent for universal behavior analysis. bioRxiv (2025). <a href="https://doi.org/10.1101/2025.05.15.653585">doi.org/10.1101/2025.05.15.653585</a></p></div>
+<div><h2>Documentation</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="commands.html">Commands</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/alms93/BehaveAgent">Source code on GitHub</a></li><li><a href="https://github.com/alms93/BehaveAgent/issues">Report a problem</a></li><li><a href="citation.html">Cite and license</a></li></ul></div>
+</div></footer>
+<dialog id="search" aria-label="Search the documentation"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><ul id="hits"></ul></dialog>
+<dialog id="zoom" aria-label="Enlarged picture"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></dialog>
+<template id="mouse-svg"><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></template>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/figures.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

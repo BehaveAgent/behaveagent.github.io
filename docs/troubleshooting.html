@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Troubleshooting, BehaveAgent documentation</title>
+<meta name="claude:search" content="Enter part of the message you see, or describe what happens. Find a problem If something fails during an analysis, read the agent&#x27;s next message first. It often repairs its own errors, and a red card alone is not a problem.">
+<meta name="description" content="Enter part of the message you see, or describe what happens. Find a problem If something fails during an analysis, read the agent&#x27;s next message first. It often repairs its own errors, and a red card alone is not a problem.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="" data-build="pages" data-root="../">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="bar">
+<a class="brand" href="../index.html"><span class="logo"><img src="../assets/img/logo.png" width="42" height="42" alt=""><i class="lid"></i></span>BehaveAgent</a>
+<nav aria-label="Main"><a class="long" href="installation.html">Documentation</a><a class="long" href="troubleshooting.html" aria-current=page>Troubleshooting</a><a class="long" href="https://github.com/alms93/BehaveAgent">GitHub</a></nav>
+<button class="find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="icon" id="lamp" type="button"><svg class="moon" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M18.800 13.900A8.300 8.300 0 0 1 8.100 3.200a8.300 8.300 0 1 0 10.700 10.700z"/></svg><svg class="sun" viewBox="0 0 22 22" aria-hidden="true" hidden><circle cx="11" cy="11" r="4.200" fill="currentColor"/><path d="M11 1.500v3M11 17.500v3M1.500 11h3M17.500 11h3M4.300 4.300l2.100 2.100M15.600 15.600l2.100 2.100M4.300 17.700l2.100-2.100M15.600 6.400l2.100-2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="progress"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div></div><div class="docs"><nav class="side" aria-label="Documentation"><button class="menu" type="button" aria-expanded="false">All pages</button><div class="links"><h2>Get started</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="models.html">Connect models</a></li><li><a href="data.html">Add your data</a></li></ul><h2>Tutorial</h2><ul><li><a href="tutorial-open-field.html">Compare groups in the open field</a></li></ul><h2>Guides</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html">Command line</a></li><li><a href="tracking.html">Pose tracking</a></li><li><a href="segmentation.html">Segmentation</a></li><li><a href="electrophysiology.html">Electrophysiology</a></li><li><a href="learning.html">Learning and libraries</a></li><li><a href="discovery.html">Discovery</a></li><li><a href="checking.html">Check an analysis</a></li></ul><h2>Reference</h2><ul><li><a href="commands.html">Commands</a></li><li><a href="settings-reference.html">Settings</a></li><li><a href="files.html">Files and outputs</a></li><li><a href="privacy.html">Data and privacy</a></li><li><a href="glossary.html">Glossary</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html" aria-current=page>Troubleshooting</a></li></ul><h2>Project</h2><ul><li><a href="architecture.html">Architecture</a></li><li><a href="development.html">Development</a></li><li><a href="citation.html">Cite and license</a></li></ul></div></nav><main id="main"><article class="page" id="troubleshooting"><div class="text"><h1>Troubleshooting</h1>
+<p>Enter part of the message you see, or describe what happens.</p>
+<div class="issues"><label><span class="skip">Find a problem</span><input id="issue-filter" type="search" placeholder="For example: CUDA out of memory" autocomplete="off"></label><p aria-live="polite"></p></div>
+<p>If something fails during an analysis, read the agent's next message first. It often repairs its own errors, and a red card alone is not a problem.</p>
+<h2 id="troubleshooting-installation">Installation<a class="hash" href="#troubleshooting-installation" aria-label="Link to this section">#</a></h2>
+<div class="issue">
+<h3 id="troubleshooting-python-missing">Python 3.12 is not found<a class="hash" href="#troubleshooting-python-missing" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>python3.12: command not found</code></li><li><code>E: Unable to locate package python3.12-venv</code></li></ul>
+<p><strong>Cause.</strong> Python 3.12 is part of Ubuntu 24.04, but not of earlier versions.</p>
+<p><strong>Solution.</strong> Use Ubuntu 24.04. On another version, install Python 3.12 with its <code>venv</code> module first. We have not tested other systems.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-venv-broken">The environment exists but is incomplete<a class="hash" href="#troubleshooting-venv-broken" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>behaveai/ already exists without a Python executable. Move it aside before installing.</code></li><li><code>Please create the behaveai environment with Python 3.12.</code></li></ul>
+<p><strong>Cause.</strong> An earlier installation was interrupted, or the environment was created with another Python version.</p>
+<p><strong>Solution.</strong> Rename the folder and install again. Your experiments are not in this folder.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>mv behaveai behaveai_old
+./install.sh</code></pre></div>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-cuda-unavailable">The packages are installed, but the GPU is not found<a class="hash" href="#troubleshooting-cuda-unavailable" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Packages installed, but CUDA is unavailable. Check the NVIDIA driver and GPU visibility.</code></li></ul>
+<p><strong>Cause.</strong> The NVIDIA driver is missing, too old or not loaded, or the GPU is hidden from this terminal.</p>
+<p><strong>Solution.</strong></p>
+<ol>
+<li>Run <code>nvidia-smi</code>. If it fails, install the recommended driver and restart the computer:</li>
+</ol>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>sudo ubuntu-drivers install
+sudo reboot</code></pre></div>
+<ol start="2">
+<li>The first lines must show CUDA version 12.8 or higher. If not, update the driver.</li>
+<li>Check that no variable hides the GPU. <code>echo $CUDA_VISIBLE_DEVICES</code> should print nothing or the number of your GPU.</li>
+<li>Test PyTorch, then run <code>./install.sh</code> again:</li>
+</ol>
+<div class="code multi"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>./behaveai/bin/python -c <span class="st">'import torch; print(torch.__version__, torch.version.cuda, torch.cuda.is_available())'</span></code></pre></div>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-gpu-too-old">The GPU is found but cannot be used<a class="hash" href="#troubleshooting-gpu-too-old" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>no kernel image is available for execution on the device</code></li></ul>
+<p><strong>Cause.</strong> The installed PyTorch supports GPUs from the Volta generation on (2017). Older cards, such as the GTX 10 series, are not supported.</p>
+<p><strong>Solution.</strong> Use a newer NVIDIA GPU.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-disk-full">The installation stops because the disk is full<a class="hash" href="#troubleshooting-disk-full" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>No space left on device</code></li></ul>
+<p><strong>Cause.</strong> The packages need about 8 GB, and <code>pip</code> needs extra room while it installs. The model weights need more.</p>
+<p><strong>Solution.</strong> Free about 20 GB. If <code>/tmp</code> is small, use another folder for temporary files:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>mkdir -p ~/tmp &amp;&amp; TMPDIR=~/tmp ./install.sh</code></pre></div>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-download-fails">Packages cannot be downloaded<a class="hash" href="#troubleshooting-download-fails" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Could not find a version that satisfies the requirement</code></li><li><code>Connection timed out</code></li></ul>
+<p><strong>Cause.</strong> The computer has no connection to the Python package index, for example because of a proxy or firewall.</p>
+<p><strong>Solution.</strong> Set <code>HTTPS_PROXY</code> if your institution uses a proxy, and run the installer again. Finished downloads are kept.</p>
+</div>
+<h2 id="troubleshooting-desktop-app">Desktop app<a class="hash" href="#troubleshooting-desktop-app" aria-label="Link to this section">#</a></h2>
+<div class="issue">
+<h3 id="troubleshooting-qt-xcb">The app does not start<a class="hash" href="#troubleshooting-qt-xcb" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Could not load the Qt platform plugin &quot;xcb&quot;</code></li><li><code>could not connect to display</code></li></ul>
+<p><strong>Cause.</strong> A system library is missing, or there is no graphical session.</p>
+<p><strong>Solution.</strong></p>
+<ol>
+<li>Install the <a href="installation.html#installation-1-install-the-system-packages">system packages</a> again. <code>libxcb-cursor0</code> is the one that is missing most often.</li>
+<li>Start the app in a terminal on the desktop of the workstation, not in a plain SSH session.</li>
+<li>On a server without a desktop, use the <a href="cli.html">command line</a>.</li>
+</ol>
+<p>To see which library is missing:</p>
+<div class="code multi"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>QT_DEBUG_PLUGINS=1 ./behaveagent --gui 2&gt;&amp;1 | grep -i <span class="st">"cannot open shared object"</span></code></pre></div>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-qt-root">The app refuses to start as root<a class="hash" href="#troubleshooting-qt-root" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Running as root without --no-sandbox is not supported</code></li></ul>
+<p><strong>Cause.</strong> The part that shows the conversation does not run for the user <code>root</code>.</p>
+<p><strong>Solution.</strong> Start BehaveAgent as a normal user. If the folder belongs to <code>root</code>, change the owner with <code>sudo chown -R "$USER" BehaveAgent</code>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-agent-busy">A message does not start<a class="hash" href="#troubleshooting-agent-busy" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Agent is busy, your message is queued</code></li><li><code>Agent is busy, start Discovery Mode after the current run</code></li></ul>
+<p><strong>Cause.</strong> Another job is running. Your message waits and starts afterwards. Discovery Mode does not wait, so start it when the job is done.</p>
+<p><strong>Solution.</strong> Wait, or stop the job with <strong>Stop</strong> on its card. If a review is pending, answer it first.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-file-not-visible">A file does not appear when I add data<a class="hash" href="#troubleshooting-file-not-visible" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Some files could not be added</code></li></ul>
+<p><strong>Cause.</strong> The file dialog lists the common formats only, or the format is not <a href="data.html#data-supported-files">supported</a>.</p>
+<p><strong>Solution.</strong> Set the file type in the dialog to <strong>All Files</strong>. This is needed for EEGLAB <code>.set</code> and <code>.fdt</code> files. Convert other formats first.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-video-black">A video opens black, or not at all<a class="hash" href="#troubleshooting-video-black" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Failed to load video</code></li><li><code>Failed to open video</code></li></ul>
+<p><strong>Cause.</strong> The video uses a codec that cannot be read, or the file is damaged.</p>
+<p><strong>Solution.</strong> Convert it to H.264 and add the new file:</p>
+<div class="code multi"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>ffmpeg -i input.avi -c:v libx264 -crf 18 -pix_fmt yuv420p -an output.mp4</code></pre></div>
+<p>Compare the number of frames before and after if you align the video with other signals.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-session-load">A session cannot be loaded<a class="hash" href="#troubleshooting-session-load" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>This session does not identify an experiment, so it cannot be loaded safely.</code></li><li><code>but that experiment folder was not found.</code></li></ul>
+<p><strong>Cause.</strong> A session file only refers to its experiment. The experiment folder is missing or was renamed.</p>
+<p><strong>Solution.</strong> Restore the folder in <code>conversation_histories/</code> with its original name. Then open the experiment itself instead of the session file.</p>
+</div>
+<h2 id="troubleshooting-models-and-keys">Models and keys<a class="hash" href="#troubleshooting-models-and-keys" aria-label="Link to this section">#</a></h2>
+<div class="issue">
+<h3 id="troubleshooting-key-missing">The app asks for a key, or a request fails at once<a class="hash" href="#troubleshooting-key-missing" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>GOOGLE_API_KEY or GEMINI_API_KEY is required for Gemini 2.5 models.</code></li><li><code>401 Unauthorized</code></li><li><code>Incorrect API key provided</code></li></ul>
+<p><strong>Cause.</strong> The key of the selected provider is missing or wrong, or an old value in the shell takes precedence.</p>
+<p><strong>Solution.</strong></p>
+<ol>
+<li>Enter <code>/model list</code> to see which model is selected and <code>/settings secrets</code> to see which keys are set.</li>
+<li>Enter the key again with <code>/settings secret set PROVIDER</code>, or under <strong>Settings</strong>, <strong>Models &amp; API</strong>.</li>
+<li>Look for an old value in the shell with <code>env | grep -c API_KEY</code>. If the number is not 0, remove the line from <code>~/.bashrc</code> or use <code>unset</code>.</li>
+</ol>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-rate-limit">The provider refuses requests for a while<a class="hash" href="#troubleshooting-rate-limit" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>429 Too Many Requests</code></li><li><code>rate_limit_exceeded</code></li><li><code>RESOURCE_EXHAUSTED</code></li><li><code>insufficient_quota</code></li></ul>
+<p><strong>Cause.</strong> You reached the limit of your plan for requests per minute or per day, or your credit is used up.</p>
+<p><strong>Solution.</strong> Wait a minute and ask the agent to continue. If it happens often, raise the limit in your provider account, choose another model, lower the <a href="models.html#models-reasoning-effort">effort</a> or run fewer Discovery analyses in parallel.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-model-not-found">The model is not available<a class="hash" href="#troubleshooting-model-not-found" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>model_not_found</code></li><li><code>404</code></li></ul>
+<p><strong>Cause.</strong> The name is wrong, or your account has no access to this model.</p>
+<p><strong>Solution.</strong> Use a name from <code>/model list</code>. New names from the provider also work if you type them exactly, for example <code>/model use MODEL_ID</code>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-codex">Codex does not connect<a class="hash" href="#troubleshooting-codex" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Codex CLI is not installed or is not available on PATH.</code></li><li><code>Codex Subscription is not connected to a ChatGPT account.</code></li><li><code>The installed Codex CLI does not support the App Server dynamic-tool protocol required by BehaveAgent.</code></li></ul>
+<p><strong>Cause.</strong> The Codex CLI is missing, signed out or too old.</p>
+<p><strong>Solution.</strong> Install or update the Codex CLI. Then enter <code>/runtime login</code> and <code>/runtime status</code>. If the program is not on the path, set its location:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set codex/executable /full/path/to/codex --global</code></pre></div>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-ollama">A local model does not appear, or gives poor results<a class="hash" href="#troubleshooting-ollama" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> The Ollama server is not running, or the model cannot use tools or see images.</p>
+<p><strong>Solution.</strong></p>
+<ol>
+<li>Check the server with <code>curl http://localhost:11434/api/tags</code>.</li>
+<li>Choose a model that supports tools. For inspecting frames, it must accept images.</li>
+<li>Increase the context length of the model in Ollama. The agent needs a long context for its instructions and tools.</li>
+<li>If requests stop early, raise <code>OLLAMA_REQUEST_TIMEOUT_SECONDS</code> in <code>config.env</code>.</li>
+</ol>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-context-long">The conversation has become too long<a class="hash" href="#troubleshooting-context-long" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>context_length_exceeded</code></li><li><code>maximum context length</code></li></ul>
+<p><strong>Cause.</strong> Very long messages, or large tables that were pasted into the conversation.</p>
+<p><strong>Solution.</strong> Add tables as files. Ask the agent to continue from the saved results, or start a new conversation in the same experiment with <code>/clear conversation</code>. Tracks and results are kept.</p>
+</div>
+<h2 id="troubleshooting-labeling">Labeling<a class="hash" href="#troubleshooting-labeling" aria-label="Link to this section">#</a></h2>
+<div class="issue">
+<h3 id="troubleshooting-grounding-service">Points are missing because the labeling service failed<a class="hash" href="#troubleshooting-grounding-service" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>GROUNDING_SERVICE_ERROR</code></li><li><code>No Gemini key for the gemini pointing backend</code></li><li><code>SEED_VL_API_KEY not set in environment/config.env.</code></li></ul>
+<p><strong>Cause.</strong> The labeling model could not be reached. The key is missing, the limit is reached, or the network failed. This message does not mean that the animal was not visible.</p>
+<p><strong>Solution.</strong> Check the key, wait and ask the agent to label again. To continue without the service, choose another <a href="models.html#models-labeling-backends">backend</a>, for example <code>manual</code>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-labels-wrong">Points are in the wrong place<a class="hash" href="#troubleshooting-labels-wrong" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> The point is not clear to the model, or it is hard to see.</p>
+<p><strong>Solution.</strong></p>
+<ol>
+<li>Describe the point by what is visible: "tail base, where the tail leaves the body".</li>
+<li>Turn on <strong>Review anchors before tracking</strong> and correct the frames. Remove points that are hidden.</li>
+<li>Use <a href="tracking.html#tracking-small-animals">super-resolution</a> if the animal is small.</li>
+<li>Try PaintPoint with frames that you labeled as examples, or another backend.</li>
+</ol>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-ears-swap">Left and right points change places<a class="hash" href="#troubleshooting-ears-swap" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> The two points look the same, so the names cannot stay on one side.</p>
+<p><strong>Solution.</strong> Call them interchangeable and train a new model. See <a href="tracking.html#tracking-points-that-look-alike">Points that look alike</a>. A model that was trained with the wrong groups keeps the confusion, even if you change the settings later.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-review-open">A review does not open<a class="hash" href="#troubleshooting-review-open" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Anchor review is open in another editor</code></li><li><code>is open in another editor.</code></li><li><code>has already started continuation.</code></li></ul>
+<p><strong>Cause.</strong> The review is open in another window or in the other interface, or it was already accepted.</p>
+<p><strong>Solution.</strong> Close the other window. If BehaveAgent was closed during a review, start it again and open the review with <code>/review open</code> or in the desktop app. A desktop is needed to open the window. On a server, use <code>/review sheet</code>.</p>
+</div>
+<h2 id="troubleshooting-tracking">Tracking<a class="hash" href="#troubleshooting-tracking" aria-label="Link to this section">#</a></h2>
+<div class="issue">
+<h3 id="troubleshooting-cuda-memory">The GPU runs out of memory<a class="hash" href="#troubleshooting-cuda-memory" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>CUDA out of memory</code></li><li><code>torch.OutOfMemoryError</code></li></ul>
+<p><strong>Cause.</strong> The video, the model or other programs need more memory than the GPU has.</p>
+<p><strong>Solution.</strong></p>
+<ol>
+<li>Look for other programs that use the GPU with <code>nvidia-smi</code> and close them.</li>
+<li>Use smaller training steps. Add this line to <code>config.env</code> and restart:</li>
+</ol>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>BEHAVEAGENT_POSE_BATCH_SIZE=8</code></pre></div>
+<ol start="3">
+<li>For masks, choose <a href="segmentation.html#segmentation-weights">smaller weights</a> and a lower <code>segmentation/chunk_size</code>.</li>
+<li>Choose a smaller network: <code>/settings set tracking/roi_pose_backbone mobilenet_v3_large</code>.</li>
+</ol>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-tracks-jump">The track jumps or is lost<a class="hash" href="#troubleshooting-tracks-jump" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> The labeled frames do not include the situation, or an object looks like the animal.</p>
+<p><strong>Solution.</strong></p>
+<ol>
+<li>Find out where it happens. Ask for the frames with the largest jumps.</li>
+<li>Add labeled frames of these moments. Name them: "label 10 more frames between 2:10 and 2:40".</li>
+<li>Turn on refinement, which finds difficult frames by itself: <code>/settings set tracking/iterative_refinement_enabled true</code>.</li>
+<li>If a reflection or object is mistaken for the animal, restrict the tracking to the floor of the arena.</li>
+</ol>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-identity-swap">Two animals are exchanged<a class="hash" href="#troubleshooting-identity-swap" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> After a long contact, the tracker cannot know which animal is which.</p>
+<p><strong>Solution.</strong> Use a visible mark and name it in the request. Try <a href="segmentation.html">NEUROSAM masks</a> for the contact. Check each long contact, or use measures that do not depend on identity.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-incomplete">The result is marked as incomplete<a class="hash" href="#troubleshooting-incomplete" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>incomplete</code></li></ul>
+<p><strong>Cause.</strong> The training or tracking of at least one animal or object failed, while the others succeeded.</p>
+<p><strong>Solution.</strong> Ask which group failed and why, and repeat it. Do not compare groups with an incomplete result. The <a href="files.html#files-tracking-files">tracking summary</a> lists missing labels under <code>group_completion.missing_labels</code>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-model-transfer">A saved model works badly on new recordings<a class="hash" href="#troubleshooting-model-transfer" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> Camera, light, scale, strain or cables differ from the training recordings.</p>
+<p><strong>Solution.</strong> Choose <strong>Fine-tune</strong> and add 10 to 20 labeled frames from the new recordings. If the view is different, train a new model.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-landmark-warning">A saved model shows a warning about landmarks<a class="hash" href="#troubleshooting-landmark-warning" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>landmark_warning</code></li></ul>
+<p><strong>Cause.</strong> The model was trained with body parts in one group that are not the same kind of point.</p>
+<p><strong>Solution.</strong> Train a new model with the correct groups and the original labels. Do not use the affected positions.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-masks-missing">Masks are missing<a class="hash" href="#troubleshooting-masks-missing" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Missing segmentation weights at</code></li><li><code>Cannot determine the model size. Set NEUROSAM_ARCHITECTURE</code></li></ul>
+<p><strong>Cause.</strong> The weights were not downloaded, or <code>config.env</code> points to a file that does not exist.</p>
+<p><strong>Solution.</strong> Download the weights and restart. For your own weights, set <code>NEUROSAM_ARCHITECTURE</code> to <code>tiny</code>, <code>small</code>, <code>base_plus</code> or <code>large</code>.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>./behaveai/bin/python -m neurosam.checkpoint large</code></pre></div>
+<p>A warning about the CUDA extension or mask cleanup is not an error. Masks still work, and you can build the <a href="segmentation.html#segmentation-cuda-extension">optional extension</a>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-tracking-slow">Training or tracking is slow<a class="hash" href="#troubleshooting-tracking-slow" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> Another program uses the GPU, the video has a very high resolution, or refinement is on.</p>
+<p><strong>Solution.</strong> Check <code>nvidia-smi</code>. Reduce very large videos before you add them. Use one model for all recordings instead of one for each. Set <code>tracking/iterative_refinement_inference_stride</code> to 5 to speed up the refinement rounds. The final tracking still uses every frame.</p>
+</div>
+<h2 id="troubleshooting-analysis">Analysis<a class="hash" href="#troubleshooting-analysis" aria-label="Link to this section">#</a></h2>
+<div class="issue">
+<h3 id="troubleshooting-ambiguous-video">The agent does not know which video is meant<a class="hash" href="#troubleshooting-ambiguous-video" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>No unambiguous active video is available.</code></li><li><code>Video reference is ambiguous.</code></li></ul>
+<p><strong>Cause.</strong> Several videos fit your words, or none is active.</p>
+<p><strong>Solution.</strong> Type <code>@</code> and choose the file, or set the active video with <code>/video PATH</code>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-red-cards">Many steps fail<a class="hash" href="#troubleshooting-red-cards" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> The agent writes new code for each question. Mistakes in the first attempt are normal, and it corrects them.</p>
+<p><strong>Solution.</strong> Wait for the final answer. If it repeats the same error, stop it and tell it what is wrong, for example the correct name of a column. A stronger model or higher effort also helps.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-wrong-units">Values are in pixels, or too large<a class="hash" href="#troubleshooting-wrong-units" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> No scale was given, or the scale comes from another camera position.</p>
+<p><strong>Solution.</strong> Give a known length in the image, such as the width of the floor, and ask the agent to show the line it measured. Use a separate scale for each camera position.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-different-answer">The same question gives a different answer<a class="hash" href="#troubleshooting-different-answer" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> Language models vary, and a question can have several valid definitions.</p>
+<p><strong>Solution.</strong> State the definition in your request, or save it in the <a href="learning.html#learning-operational-definitions">library</a>. For exact repetition, ask the agent to run the saved code again.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-lfp-alignment">Signals and video do not match<a class="hash" href="#troubleshooting-lfp-alignment" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> Wrong sampling rate, a delay between the start times, or a video frame rate that is not exact.</p>
+<p><strong>Solution.</strong> See <a href="electrophysiology.html#electrophysiology-check-the-alignment-first">Check the alignment first</a>.</p>
+</div>
+<h2 id="troubleshooting-discovery">Discovery<a class="hash" href="#troubleshooting-discovery" aria-label="Link to this section">#</a></h2>
+<div class="issue">
+<h3 id="troubleshooting-discovery-partial">The run ends as partial<a class="hash" href="#troubleshooting-discovery-partial" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>partial</code></li></ul>
+<p><strong>Cause.</strong> A limit was reached: time, number of analyses, or the quota of the provider. Some analyses can also be blocked because their data are missing.</p>
+<p><strong>Solution.</strong> Read the open questions in the report. <a href="discovery.html#discovery-stop-and-resume">Resume</a> the run, or start a new one with a larger profile and a narrower goal.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-discovery-goal">A resumed run has a different goal<a class="hash" href="#troubleshooting-discovery-goal" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>The selected Discovery run was created for a different goal.</code></li></ul>
+<p><strong>Cause.</strong> You entered a new goal for a saved run.</p>
+<p><strong>Solution.</strong> Leave the goal empty to continue with the first one. To replace it on purpose, confirm the question in the desktop app or add <code>--confirm-goal-change</code>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-discovery-tracking">Discovery starts new tracking that I do not want<a class="hash" href="#troubleshooting-discovery-tracking" aria-label="Link to this section">#</a></h3>
+<p><strong>Solution.</strong> Turn on <strong>Reuse existing artifacts only</strong> before you start. In the terminal, use <code>/settings set discovery/existing_artifacts_only true</code>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-discovery-serp">Literature search does not work<a class="hash" href="#troubleshooting-discovery-serp" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>SERP_API_KEY is not configured</code></li></ul>
+<p><strong>Cause.</strong> Literature search needs its own key. Everything else works without it.</p>
+<p><strong>Solution.</strong> Enter the key with <code>/settings secret set serp</code>, or turn off the tool with <code>/tools disable google_scholar_search</code>.</p>
+</div>
+<h2 id="troubleshooting-command-line">Command line<a class="hash" href="#troubleshooting-command-line" aria-label="Link to this section">#</a></h2>
+<div class="issue">
+<h3 id="troubleshooting-cli-status2">A script ends with status 2<a class="hash" href="#troubleshooting-cli-status2" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>Waiting for a decision</code></li></ul>
+<p><strong>Cause.</strong> The agent needs an answer, for example about a saved model or a definition.</p>
+<p><strong>Solution.</strong> Open the experiment and answer, or set the policy before the run: <code>/settings set review/policy autonomous --global</code>. See <a href="cli.html#cli-work-without-supervision">Work without supervision</a>.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-cli-job">A command is refused while a job runs<a class="hash" href="#troubleshooting-cli-job" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>An agent/GPU job is already active.</code></li><li><code>Cancel and let the active job finish before switching experiments.</code></li></ul>
+<p><strong>Solution.</strong> Enter <code>/cancel</code>, wait until <code>/status</code> shows <code>idle</code>, and try again. A long computation can take a moment to stop.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-cli-cpr">The terminal prints a warning about CPR<a class="hash" href="#troubleshooting-cli-cpr" aria-label="Link to this section">#</a></h3>
+<ul class="msg"><li><code>your terminal doesn&#x27;t support cursor position requests (CPR)</code></li></ul>
+<p><strong>Cause.</strong> Some terminals and recording tools cannot report the position of the cursor.</p>
+<p><strong>Solution.</strong> You can ignore it. Commands work as usual.</p>
+</div>
+<div class="issue">
+<h3 id="troubleshooting-both-open">Changes disappear, or the other interface shows old messages<a class="hash" href="#troubleshooting-both-open" aria-label="Link to this section">#</a></h3>
+<p><strong>Cause.</strong> The same experiment was open in the desktop app and the terminal. Both write the same file.</p>
+<p><strong>Solution.</strong> Keep an experiment open in one of them only. Tracks and results are not affected. <code>/resume</code> reloads the last automatic save.</p>
+</div>
+<h2 id="troubleshooting-find-the-cause-yourself">Find the cause yourself<a class="hash" href="#troubleshooting-find-the-cause-yourself" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Where</th>
+<th>What you find</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Analysis card, <strong>Full log</strong></td>
+<td>The Python code of the step and its complete output</td>
+</tr>
+<tr>
+<td><code>logs/python_repl/</code> in the experiment</td>
+<td>All code runs. Failed ones end in <code>_error.log</code></td>
+</tr>
+<tr>
+<td><code>logs/traces/</code> in the experiment</td>
+<td>Prompts, model replies and tool calls</td>
+</tr>
+<tr>
+<td><code>~/.config/BehaveAgent/cli.log</code></td>
+<td>Warnings and errors of the terminal interface</td>
+</tr>
+</tbody>
+</table></div>
+<p>Turn on detailed tracking messages with <code>/settings set tracking/verbose_diagnostics true</code>. To turn the traces of an experiment into a readable report:</p>
+<div class="code multi"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>./behaveai/bin/python -m tools.dev.trace_explorer conversation_histories/EXPERIMENT_ID</code></pre></div>
+<h2 id="troubleshooting-report-a-problem">Report a problem<a class="hash" href="#troubleshooting-report-a-problem" aria-label="Link to this section">#</a></h2>
+<p>Open an <a href="https://github.com/alms93/BehaveAgent/issues">issue on GitHub</a> and include:</p>
+<ol>
+<li>what you did, what you expected and what happened,</li>
+<li>the complete error message as text,</li>
+<li>the output of these commands:</li>
+</ol>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>git rev-parse HEAD
+lsb_release -d
+nvidia-smi --query-gpu=name,driver_version,memory.total --format=csv
+./behaveai/bin/python -c <span class="st">'import torch; print(torch.__version__, torch.cuda.is_available())'</span></code></pre></div>
+<ol start="4">
+<li>the language model and labeling backend,</li>
+<li>a single frame, if the problem concerns labeling or tracking and you may share it.</li>
+</ol>
+<p>Remove keys, personal paths and unpublished data before you post.</p><nav class="next" aria-label="Previous and next page"><a href="glossary.html">Previous: Glossary</a><a href="architecture.html">Next: Architecture</a></nav></div><aside class="toc" aria-label="On this page"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div><ul><li><a href="#troubleshooting-installation">Installation</a></li><li><a href="#troubleshooting-desktop-app">Desktop app</a></li><li><a href="#troubleshooting-models-and-keys">Models and keys</a></li><li><a href="#troubleshooting-labeling">Labeling</a></li><li><a href="#troubleshooting-tracking">Tracking</a></li><li><a href="#troubleshooting-analysis">Analysis</a></li><li><a href="#troubleshooting-discovery">Discovery</a></li><li><a href="#troubleshooting-command-line">Command line</a></li><li><a href="#troubleshooting-find-the-cause-yourself">Find the cause yourself</a></li><li><a href="#troubleshooting-report-a-problem">Report a problem</a></li></ul></aside></article></main></div><footer class="foot"><div class="wrap">
+<div><h2>Cite BehaveAgent</h2><p>Aljović A, Lin Z, Wang W, et al. An autonomous AI agent for universal behavior analysis. bioRxiv (2025). <a href="https://doi.org/10.1101/2025.05.15.653585">doi.org/10.1101/2025.05.15.653585</a></p></div>
+<div><h2>Documentation</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="commands.html">Commands</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/alms93/BehaveAgent">Source code on GitHub</a></li><li><a href="https://github.com/alms93/BehaveAgent/issues">Report a problem</a></li><li><a href="citation.html">Cite and license</a></li></ul></div>
+</div></footer>
+<dialog id="search" aria-label="Search the documentation"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><ul id="hits"></ul></dialog>
+<dialog id="zoom" aria-label="Enlarged picture"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></dialog>
+<template id="mouse-svg"><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></template>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/figures.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

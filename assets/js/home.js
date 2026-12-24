@@ -1,0 +1,146 @@
+// Landing page: one line draws an overview (pose, learning, discovery), then the path of the mouse, its behavior and its brain signal,
+// then circles an error, frames the app and ends as the cursor of the install command.
+// All data come from saved recordings and BehaveAgent runs (js/data.js). The layout is plain CSS.
+// The line is computed from the positions of the elements marked with data-at.
+{
+const box = document.getElementById('line');
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), n = v => v.toFixed(1);
+if (box) {
+const { line: L, rearing: R, lfp: F, discovery: DISC } = window.BA, svg = $('.thread', box);
+const KP = ['#e2465f', '#fdb535', '#fdb535', '#00a0d2', '#8a5cc2'], BONES = [[0, 1], [0, 2], [1, 3], [2, 3], [3, 4]];
+const INK = 'var(--ink)', BLUE = 'var(--blue)', ROSE = 'var(--rose)', TEAL = 'var(--teal)', RED = 'var(--red)', GOLD = 'var(--gold)';
+const LANES = { H1: -5, H2: -4, H9: -3, H6: -2, H7: -1, H3: 1, H4: 2, H5: 3, H8: 4, H11: 5, H12: 6 };   // side branches of the overview; a follow-up continues the lane of its parent
+const taught = R['Taught once']['R1c_teach_on/02_S1'], naive = R['Experienced, untaught']['U3_untaught_on/02_S1'], rater = R['Human raters']['Rater 1'], T0 = 20, T1 = 80;
+
+/* Geometry */
+const poly = P => 'M' + P.map(p => n(p[0]) + ' ' + n(p[1])).join('L');
+const smooth = P => P.slice(1).reduce((s, c, i) => { const b = P[i], a = P[i - 1] || b, d = P[i + 2] || c; return s + `C${n(b[0] + (c[0] - a[0]) / 6)} ${n(b[1] + (c[1] - a[1]) / 6)} ${n(c[0] - (d[0] - b[0]) / 6)} ${n(c[1] - (d[1] - b[1]) / 6)} ${n(c[0])} ${n(c[1])}`; }, `M${n(P[0][0])} ${n(P[0][1])}`);
+const route = (P, r) => {   // straight runs with round corners
+  let s = `M${n(P[0][0])} ${n(P[0][1])}`;
+  for (let i = 1; i < P.length - 1; i++) { const [a, b, c] = [P[i - 1], P[i], P[i + 1]], d1 = Math.hypot(b[0] - a[0], b[1] - a[1]), d2 = Math.hypot(c[0] - b[0], c[1] - b[1]), q = Math.min(r, d1 / (i > 1 ? 2 : 1), d2 / (i < P.length - 2 ? 2 : 1)) || .01;
+    s += `L${n(b[0] - (b[0] - a[0]) / (d1 || 1) * q)} ${n(b[1] - (b[1] - a[1]) / (d1 || 1) * q)}Q${n(b[0])} ${n(b[1])} ${n(b[0] + (c[0] - b[0]) / (d2 || 1) * q)} ${n(b[1] + (c[1] - b[1]) / (d2 || 1) * q)}`; }
+  return s + `L${n(P.at(-1)[0])} ${n(P.at(-1)[1])}`;
+};
+const at = name => { const o = box.getBoundingClientRect(), e = $(`[data-at=${name}]`, box).getBoundingClientRect(); return { x: e.left - o.left, y: e.top - o.top, w: e.width, h: e.height, r: e.right - o.left, b: e.bottom - o.top }; };
+const steps = (rule, x, w, y, h) => {   // wall rearing as steps, between the two conditions while the switch moves
+  const cuts = [...new Set([...taught, ...naive].flat())].sort((a, b) => a - b), on = (list, t) => list.some(([a, b]) => t >= a && t < b), X = t => x + (t - T0) / (T1 - T0) * w;
+  let P = [[x, y]], last = 0;
+  cuts.forEach((c, i) => { const m = (c + (cuts[i + 1] ?? T1)) / 2, v = Math.max(on(taught, m) * rule, on(naive, m) * (1 - rule)); if (v !== last) { P.push([X(c), y - last * h], [X(c), y - v * h]); last = v; } });
+  return poly([...P, [x + w, y]]);
+};
+
+/* Build the line. Each part: name, color, path, seconds at full speed, page range in which scrolling draws it */
+let parts = [], rule = 1, G = 0, goal = 0, raf = 0, before = 0, geo;
+const els = {};
+function build() {
+  const W = box.clientWidth, pad = parseFloat(getComputedStyle(box).paddingLeft), slim = matchMedia('(max-width:1000px)').matches, off = Math.min(36, pad * .56), lo = pad - off, hi = W - pad + off, R1 = slim ? 18 : 44;
+  svg.setAttribute('viewBox', `0 0 ${W} ${box.clientHeight}`);
+  const A = at('animal'), P = at('arena'), E = at('rear'), S = at('lfp'), Q = at('proof'), V = at('frame'), C = at('prompt');
+  // overview: the mouse on the left, the learning loop on the right, the Discovery run below
+  const xs = L.body.map(p => p[0]), ys = L.body.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), tx = Math.max(...L.tail.map(p => p[0])) - x0, ty = L.tail.at(-1)[1] - y0;
+  const t1 = at('t1'), t2 = at('t2'), t3 = at('t3'), key = at('key'), small = A.w < 480, head = Math.max(t1.b, t2.b), ym = t3.y - 14, by = ym - 30, xl = A.x + 2, xr = A.r - 2;
+  const oy = head + 18, k = Math.max(.5, Math.min(A.w * .48 / tx, (by - 10 - oy) / ty)), ox = A.x + 6, M = p => [ox + (p[0] - x0) * k, oy + (p[1] - y0) * k];
+  const kp = L.kp.map(M), body = L.body.map(M), base = kp[4], cut = body.map((p, i) => [Math.hypot(p[0] - base[0], p[1] - base[1]), i]).sort((a, b) => a[0] - b[0])[0][1];
+  const ring = [...body.slice(cut), ...body.slice(0, cut)], skin = smooth([base, ...ring.slice(1, -1).filter((_, i) => i % 2 === 0), base]), tail = [base, ...L.tail.map(M)], end = tail.at(-1);
+  const r0 = Math.max(16, Math.min(A.w * .14, (by - head - 34) / 2)), cx = xr - r0 - (small ? 52 : 66), cy = by - r0, arc = (x, y) => `A${n(r0)} ${n(r0)} 0 0 0 ${n(x)} ${n(y)}`;
+  const bend = Math.min(end[0] + 70, cx), into = `M${n(end[0])} ${n(end[1])}C${n(end[0] - 6)} ${n(by + 4)} ${n(end[0] + 24)} ${n(by)} ${n(bend)} ${n(by)}L${n(cx)} ${n(by)}`;
+  const loop = `M${n(cx)} ${n(by)}` + arc(cx + r0, cy) + arc(cx, cy - r0) + arc(cx - r0, cy) + arc(cx, by);
+  const yt = t3.b + 14, gap = Math.max(4, (key.y - 14 - yt) / 11), yd = yt + 5 * gap, tx0 = xl + 24, tx1 = xr - 24, X = h => tx0 + h / DISC.total * (tx1 - tx0), dot = Math.min(5.5, gap * .38);
+  const back = route([[cx, by], [xr, by], [xr, ym], [xl, ym], [xl, yd], [tx0, yd]], 15), trunk = poly([[tx0, yd], [tx1, yd]]);
+  let lane = 0, from = 0, twigs = '';
+  DISC.h.forEach(h => { if (h.born === null) return; if (!h.follow) lane = LANES[h.id]; const y = yd + lane * gap, c = h.follow ? GOLD : TEAL, x = X(h.end);
+    const d = h.follow ? poly([[X(from) + dot, y], [x - dot, y]]) : `M${n(X(.5))} ${n(yd)}C${n(X(.95))} ${n(yd)} ${n(X(.8))} ${n(y)} ${n(X(1.3))} ${n(y)}L${n(x - dot)} ${n(y)}`;
+    twigs += `<path d="${d}" style="stroke:${c}"/><circle cx="${n(x)}" cy="${n(y)}" r="${n(dot)}" style="fill:${h.out === 'Supported' ? c : 'var(--bg)'};stroke:${c};stroke-width:2"/>`; from = h.end; });
+  const walk = L.walk.map(p => [P.x + p[0] * P.w, P.y + p[1] * P.w]), a = walk[0], z = walk.at(-1);
+  const yb = E.b, hb = E.h, amp = Math.max(...F.mPFC.map(Math.abs)), lf = F.mPFC.map((v, i) => [S.x + i / (F.mPFC.length - 1) * S.w, S.y + S.h / 2 - v / amp * S.h * .48]);
+  const words = i => { const s = $$(':scope > section', box)[i], o = box.getBoundingClientRect(), e = s.getBoundingClientRect(); return { y: e.top - o.top + parseFloat(getComputedStyle(s).paddingTop), b: e.bottom - o.top }; };
+  const s2 = words(1), s3 = words(2), s4 = words(3), s5 = words(4), s6 = words(5);
+  const link1 = `M${n(tx1)} ${n(yd)}Q${n(xr)} ${n(yd)} ${n(xr)} ${n(yd + 24)}L${n(xr)} ${n(A.b)}` + (slim ? `C${n(xr)} ${n(A.b + 50)} ${n(a[0] + P.w * .42)} ${n(P.y - 6)} ${n(a[0])} ${n(a[1])}`
+    : `C${n(xr)} ${n(A.b + 80)} ${n(a[0] + P.w * .62)} ${n(P.y - P.w * .18)} ${n(a[0])} ${n(a[1])}`);
+  const gx = (at('rear').x + $$(':scope > section', box)[2].firstElementChild.getBoundingClientRect().right - box.getBoundingClientRect().left) / 2;
+  const link2 = slim ? route([z, [z[0], P.b + 21], [hi, P.b + 21], [hi, (s2.b + s3.y) / 2], [lo, (s2.b + s3.y) / 2], [lo, yb], [E.x, yb]], R1)
+    : `M${n(z[0])} ${n(z[1])}C${n(z[0] + 4)} ${n(P.b + (s3.y - P.b) * .75)} ${n(gx)} ${n(P.b + (s3.y - P.b) * .3)} ${n(gx)} ${n(Math.max(s3.y + 20, P.b + 90))}L${n(gx)} ${n(yb - R1)}Q${n(gx)} ${n(yb)} ${n(Math.min(gx + R1, E.x))} ${n(yb)}L${n(E.x)} ${n(yb)}`;
+  const mid = (s3.b + s4.y) / 2, link3 = route([[E.r, yb], [hi, yb], [hi, mid], [lo, mid], [lo, lf[0][1]], lf[0]], R1);
+  // the wrong nose: a loop around it, like the lens of a magnifier
+  const nx = Q.x + Q.w * .592, ny = Q.y + Q.h * .699, r = Q.w * .075, e = lf.at(-1), low = (s5.b + s6.y) / 2;
+  const link4 = route([e, [hi, e[1]], [hi, ny - r], [nx, ny - r]], R1) + `A${n(r)} ${n(r)} 0 0 0 ${n(nx)} ${n(ny + r)}A${n(r)} ${n(r)} 0 0 0 ${n(nx)} ${n(ny - r)}A${n(r)} ${n(r)} 0 0 0 ${n(nx - r)} ${n(ny)}`;
+  const c = 14, link5 = route([[nx - r, ny], [nx - r, low], [lo, low], [lo, V.y + V.h * .4]], R1);
+  const frame = `M${n(lo)} ${n(V.y + V.h * .4)}L${n(lo)} ${n(V.b - 18)}Q${n(lo)} ${n(V.b)} ${n(lo + 18)} ${n(V.b)}L${n(V.r - c)} ${n(V.b)}Q${n(V.r)} ${n(V.b)} ${n(V.r)} ${n(V.b - c)}L${n(V.r)} ${n(V.y + c)}Q${n(V.r)} ${n(V.y)} ${n(V.r - c)} ${n(V.y)}L${n(V.x + c)} ${n(V.y)}Q${n(V.x)} ${n(V.y)} ${n(V.x)} ${n(V.y + c)}L${n(V.x)} ${n(V.b)}C${n(V.x)} ${n(V.b + 26)} ${n(lo)} ${n(V.b + 6)} ${n(lo)} ${n(V.b + 40)}`;
+  const uy = C.b + 5, link6 = route([[lo, V.b + 40], [lo, uy], [C.r + 9, uy]], Math.min(R1, 26)), cursor = `M${n(C.r + 9)} ${n(uy)}L${n(C.r + 9)} ${n(C.y - 1)}`;
+  const mk = (name, color, d, sec, from, to) => ({ name, color, d, sec, from, to });
+  parts = [
+    mk('skin', INK, skin, 1.1, -9, -8), mk('tail', INK, smooth(tail), .45, -8, -7), mk('into', ROSE, into, .4, -7, -6), mk('loop', ROSE, loop, 1.1, -6, -5), mk('back', TEAL, back, .9, -5, -4), mk('trunk', TEAL, trunk, 1.9, -4, -3),
+    mk('link1', BLUE, link1, .7, A.b, P.y + P.h * .2),
+    mk('walk', BLUE, poly(walk), 4.2, P.y + P.h * .2, P.b), mk('link2', ROSE, link2, .7, P.b, yb - 40), mk('rear', ROSE, steps(rule, E.x, E.w, yb, hb), 1.3, yb - 40, yb + 60),
+    mk('link3', TEAL, link3, .9, yb + 60, S.y), mk('lfp', TEAL, poly(lf), 1.6, S.y, S.b), mk('link4', RED, link4, .9, S.b, ny + r), mk('link5', INK, link5, .7, ny + r, V.y + V.h * .3),
+    mk('frame', INK, frame, 1.1, V.y + V.h * .3, V.b), mk('link6', INK, link6, .7, V.b, uy), mk('cursor', INK, cursor, .3, uy, uy + 10)];
+  if (!els.skin) {
+    const NS = 'http://www.w3.org/2000/svg', add = (tag, cls, to = svg) => { const x = document.createElementNS(NS, tag); if (cls) x.setAttribute('class', cls); to.append(x); return x; };
+    els.fill = add('path', 'skin'); els.clip = add('rect', '', add('clipPath')); els.clip.parentNode.id = 'grow'; els.twigs = add('g'); els.twigs.setAttribute('clip-path', 'url(#grow)'); els.twigs.style.setProperty('--w', 2); [...parts].reverse().forEach(p => { els[p.name] = add('path', p.name === 'cursor' ? 'cursor' : ''); els[p.name].style.stroke = p.color; });
+    els.walk.style.setProperty('--w', 1.9); els.lfp.style.setProperty('--w', 2.4);
+    els.bones = BONES.map(() => add('path', 'bone kp')); els.dots = KP.map(c => { const g = add('g', 'kp'), d = add('circle', '', g); d.setAttribute('fill', c); return g; });
+    els.stops = ['Teach', 'Save', 'Reuse'].map(t => { const g = add('g', 'kp'), d = add('circle', '', g); d.setAttribute('r', 6.5); d.setAttribute('fill', ROSE); add('text', '', g).textContent = t; return g; });
+    els.hours = add('g', 'kp'); add('text', '', els.hours).textContent = 'Hours';
+    els.walker = add('g', 'walker'); els.walker.innerHTML = $('#mouse-svg').innerHTML.replace('<svg class="mouse" ', '<svg class="mouse" width="25" height="58" x="-12.5" y="-22" '); els.walker.style.opacity = 0;
+  }
+  els.fill.setAttribute('d', skin);
+  BONES.forEach(([i, j], m) => els.bones[m].setAttribute('d', poly([kp[i], kp[j]])));
+  const set = (e, o) => Object.entries(o).forEach(([a, v]) => e.setAttribute(a, v));
+  els.dots.forEach((g, i) => set(g.firstChild, { cx: kp[i][0], cy: kp[i][1], r: clamp(k * 2, 4, 7.5) }));
+  [[cx + r0, cy, 13, 6, 'start'], [cx, cy - r0, 0, -13, 'middle'], [cx - r0, cy, small ? 12 : -13, 6, small ? 'start' : 'end']].forEach(([x, y, dx, dy, an], i) => { const [d, w] = els.stops[i].children; set(d, { cx: x, cy: y }); set(w, { x: x + dx, y: y + dy, 'text-anchor': an }); });
+  set(els.hours.firstChild, { x: tx1 + 8, y: yd + 23, 'text-anchor': 'end' });
+  els.twigs.innerHTML = twigs; set(els.clip, { x: tx0 - 10, y: yt - 12, height: gap * 11 + 24, width: 0 });
+  parts.reduce((m, p) => { p.from = Math.max(m, p.from); p.to = Math.max(p.from + 1, p.to); return p.to; }, -9);
+  parts.forEach(p => { els[p.name].setAttribute('d', p.d); p.len = els[p.name].getTotalLength(); p.shown = -1; });
+  geo = { E, yb, hb, run: tx1 - tx0 }; aim(); paint();
+}
+
+/* Draw as far as the reader has scrolled, never back */
+const INDEX = { loop: 3, trunk: 5, walk: 7, rear: 9 };
+function aim() {
+  const top = box.getBoundingClientRect().top, y = innerHeight * .8 - top, m = document.scrollingElement;
+  if (box.closest('[hidden]')) return;
+  let g = 0; parts.forEach((p, i) => { if (y > p.from) g = i + clamp((y - p.from) / (p.to - p.from)); });
+  if (m.scrollTop + innerHeight >= m.scrollHeight - 8) g = parts.length;
+  goal = Math.max(goal, g, calm.matches ? parts.length : 0); if (calm.matches) G = goal;
+  if (!raf && G < goal) { before = performance.now(); raf = requestAnimationFrame(tick); }
+}
+function tick(now) {
+  const dt = clamp((now - before) / 1000, 0, .05), i = Math.min(parts.length - 1, Math.floor(G)); before = now;
+  G = Math.min(goal, G + dt / parts[i].sec * (1 + Math.max(0, goal - G - 1) * .9)); paint();
+  raf = G < goal ? requestAnimationFrame(tick) : 0;
+}
+function paint() {
+  parts.forEach((p, i) => { const u = clamp(G - i); if (u === p.shown) return; p.shown = u; const e = els[p.name]; e.style.visibility = u ? '' : 'hidden'; e.style.strokeDasharray = u < 1 ? `${p.len * u} ${p.len + 9}` : ''; });
+  svg.classList.toggle('drawn', G >= .8); els.dots.forEach((d, i) => d.classList.toggle('on', G > .55 + i * .14)); els.bones.forEach(b => b.classList.toggle('on', G > 1.2));
+  els.stops.forEach((s, i) => s.classList.toggle('on', G > INDEX.loop + .25 * (i + 1))); els.hours.classList.toggle('on', G > INDEX.trunk + .9);
+  const grown = clamp(G - INDEX.trunk); els.clip.setAttribute('width', grown ? geo.run * grown + 10 : 0);
+  els.cursor.classList.toggle('blink', G >= parts.length && !calm.matches);
+  const u = clamp(G - INDEX.walk), w = els.walk, len = parts[INDEX.walk].len;
+  if (u > 0) { const s = Math.max(6, u * len), p = w.getPointAtLength(s), q = w.getPointAtLength(s - 6); els.walker.setAttribute('transform', `translate(${n(p.x)} ${n(p.y)}) rotate(${n(Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI + 90)})`); }
+  els.walker.style.opacity = u > 0 && G < INDEX.walk + 1.02 ? 1 : 0; els.walker.classList.toggle('run', u > 0 && u < 1);
+  $('#px').textContent = Math.round((u || (G < INDEX.walk ? 0 : 1)) * L.px).toLocaleString('en-US') + ' px';
+}
+
+/* The rule: the steps and the score change together */
+$('#rater').innerHTML = rater.map(([a, b]) => `<i style="left:${(a - T0) / (T1 - T0) * 100}%;width:${(b - a) / (T1 - T0) * 100}%"></i>`).join('');
+let turn; $$('#rule button').forEach(b => b.addEventListener('click', () => {
+  const to = +b.dataset.v, from = rule, t0 = performance.now(); cancelAnimationFrame(turn); $$('#rule button').forEach(x => x.setAttribute('aria-pressed', x === b));
+  const go = now => { const k = calm.matches ? 1 : clamp((now - t0) / 520), e = 1 - (1 - k) ** 3; rule = from + (to - from) * e; $('#f1').textContent = (.08 + .61 * rule).toFixed(2);
+    const p = parts[INDEX.rear]; els.rear.setAttribute('d', steps(rule, geo.E.x, geo.E.w, geo.yb, geo.hb)); p.len = els.rear.getTotalLength(); p.shown = -1; paint(); if (k < 1) turn = requestAnimationFrame(go); };
+  turn = requestAnimationFrame(go);
+}));
+
+/* Desktop app or terminal */
+const tabs = $$('[role=tab]', box), choose = i => tabs.forEach((x, j) => { x.setAttribute('aria-selected', j === i); x.tabIndex = j === i ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = j !== i; });
+tabs.forEach((x, i) => { x.addEventListener('click', () => choose(i)); x.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { choose(1 - i); tabs[1 - i].focus(); } }); });
+
+const reel = $('#film'); $('#watch').addEventListener('click', () => { reel.showModal(); $('video', reel).play().catch(() => {}); });
+reel.addEventListener('close', () => $('video', reel).pause()); reel.addEventListener('click', e => { if (e.target === reel) reel.close(); });
+
+const fit = () => { if (box.clientWidth) build(); };
+new ResizeObserver(fit).observe(box); document.fonts?.ready.then(fit); addEventListener('scroll', aim, { passive: true }); addEventListener('ba-view', fit);
+}
+}

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Installation, BehaveAgent documentation</title>
+<meta name="claude:search" content="BehaveAgent runs on a Linux workstation with an NVIDIA GPU. The installer creates its own Python environment inside the BehaveAgent folder and tests your GPU, so you do not need Conda and you do not need to activate anything.">
+<meta name="description" content="BehaveAgent runs on a Linux workstation with an NVIDIA GPU. The installer creates its own Python environment inside the BehaveAgent folder and tests your GPU, so you do not need Conda and you do not need to activate anything.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="" data-build="pages" data-root="../">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="bar">
+<a class="brand" href="../index.html"><span class="logo"><img src="../assets/img/logo.png" width="42" height="42" alt=""><i class="lid"></i></span>BehaveAgent</a>
+<nav aria-label="Main"><a class="long" href="installation.html" aria-current=page>Documentation</a><a class="long" href="troubleshooting.html">Troubleshooting</a><a class="long" href="https://github.com/alms93/BehaveAgent">GitHub</a></nav>
+<button class="find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="icon" id="lamp" type="button"><svg class="moon" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M18.800 13.900A8.300 8.300 0 0 1 8.100 3.200a8.300 8.300 0 1 0 10.700 10.700z"/></svg><svg class="sun" viewBox="0 0 22 22" aria-hidden="true" hidden><circle cx="11" cy="11" r="4.200" fill="currentColor"/><path d="M11 1.500v3M11 17.500v3M1.500 11h3M17.500 11h3M4.300 4.300l2.100 2.100M15.600 15.600l2.100 2.100M4.300 17.700l2.100-2.100M15.600 6.400l2.100-2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="progress"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div></div><div class="docs"><nav class="side" aria-label="Documentation"><button class="menu" type="button" aria-expanded="false">All pages</button><div class="links"><h2>Get started</h2><ul><li><a href="installation.html" aria-current=page>Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="models.html">Connect models</a></li><li><a href="data.html">Add your data</a></li></ul><h2>Tutorial</h2><ul><li><a href="tutorial-open-field.html">Compare groups in the open field</a></li></ul><h2>Guides</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html">Command line</a></li><li><a href="tracking.html">Pose tracking</a></li><li><a href="segmentation.html">Segmentation</a></li><li><a href="electrophysiology.html">Electrophysiology</a></li><li><a href="learning.html">Learning and libraries</a></li><li><a href="discovery.html">Discovery</a></li><li><a href="checking.html">Check an analysis</a></li></ul><h2>Reference</h2><ul><li><a href="commands.html">Commands</a></li><li><a href="settings-reference.html">Settings</a></li><li><a href="files.html">Files and outputs</a></li><li><a href="privacy.html">Data and privacy</a></li><li><a href="glossary.html">Glossary</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><h2>Project</h2><ul><li><a href="architecture.html">Architecture</a></li><li><a href="development.html">Development</a></li><li><a href="citation.html">Cite and license</a></li></ul></div></nav><main id="main"><article class="page" id="installation"><div class="text"><h1>Installation</h1>
+<p>BehaveAgent runs on a Linux workstation with an NVIDIA GPU. The installer creates its own Python environment inside the BehaveAgent folder and tests your GPU, so you do not need Conda and you do not need to activate anything.</p>
+<h2 id="installation-requirements">Requirements<a class="hash" href="#installation-requirements" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Component</th>
+<th>Requirement</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Operating system</td>
+<td>Ubuntu 24.04 on x86-64</td>
+</tr>
+<tr>
+<td>Python</td>
+<td>3.12</td>
+</tr>
+<tr>
+<td>GPU</td>
+<td>NVIDIA GPU with a driver that supports CUDA 12.8</td>
+</tr>
+<tr>
+<td>Disk space</td>
+<td>About 20 GB, plus room for your recordings and results</td>
+</tr>
+<tr>
+<td>Internet</td>
+<td>For the installation, model downloads and online language models</td>
+</tr>
+</tbody>
+</table></div>
+<p>The <a href="tutorial-open-field.html">example study</a> ran on one NVIDIA RTX 4080 SUPER.</p>
+<p>Check the driver before you start:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>nvidia-smi</code></pre></div>
+<p>The first lines show the driver version and the highest CUDA version it supports. That number must be 12.8 or higher. You do not need to install the CUDA toolkit, because PyTorch brings its own CUDA libraries.</p>
+<h2 id="installation-install">Install<a class="hash" href="#installation-install" aria-label="Link to this section">#</a></h2>
+<h3 id="installation-1-install-the-system-packages">1. Install the system packages<a class="hash" href="#installation-1-install-the-system-packages" aria-label="Link to this section">#</a></h3>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>sudo apt update
+sudo apt install git python3.12-venv ffmpeg libgl1 libegl1 libxkbcommon-x11-0 \
+  libxcb-cursor0 libxcb-icccm4 libxcb-keysyms1 libxcb-xkb1 libnss3 libasound2t64</code></pre></div>
+<p><code>ffmpeg</code> reads and writes video. The <code>lib</code> packages are needed by the desktop app.</p>
+<h3 id="installation-2-download-behaveagent">2. Download BehaveAgent<a class="hash" href="#installation-2-download-behaveagent" aria-label="Link to this section">#</a></h3>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>git clone https://github.com/alms93/BehaveAgent.git
+cd BehaveAgent</code></pre></div>
+<h3 id="installation-3-run-the-installer">3. Run the installer<a class="hash" href="#installation-3-run-the-installer" aria-label="Link to this section">#</a></h3>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>./install.sh</code></pre></div>
+<p>The installer creates the environment in <code>behaveai/</code>, installs the packages, checks them and runs a small computation on the GPU. In our test the packages took about 5 minutes and 8.1 GB. A successful installation ends with these lines:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>CUDA ready on NVIDIA GeForce RTX 4080 SUPER
+Run ./behaveagent or ./behaveagent --gui.
+See README.md to configure providers and select segmentation weights.</code></pre></div>
+<h3 id="installation-4-download-the-segmentation-weights">4. Download the segmentation weights<a class="hash" href="#installation-4-download-the-segmentation-weights" aria-label="Link to this section">#</a></h3>
+<p>BehaveAgent uses segmentation masks when it labels frames and when it follows animals or objects by their outline. Download the public SAM 2.1 weights once:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>./behaveai/bin/python -m neurosam.checkpoint large</code></pre></div>
+<p>The command verifies the file and never replaces a different one. The weights of NEUROSAM, our own model for rodent videos, will be released separately. See <a href="segmentation.html">Segmentation</a>.</p>
+<h3 id="installation-5-start">5. Start<a class="hash" href="#installation-5-start" aria-label="Link to this section">#</a></h3>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>./behaveagent --gui                 <span class="cm"># desktop app
+</span>./behaveagent --experiment demo     <span class="cm"># terminal
+</span></code></pre></div>
+<p>Continue with <a href="quickstart.html">Your first analysis</a>.</p>
+<h2 id="installation-optional-components">Optional components<a class="hash" href="#installation-optional-components" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Component</th>
+<th>What it adds</th>
+<th>Command</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Molmo</td>
+<td>Labels frames on your own GPU, without a Google key. Read the model's remote code before you enable it.</td>
+<td><code>./behaveai/bin/python -m pip install -r requirements/molmo.txt</code></td>
+</tr>
+<tr>
+<td>Real-ESRGAN</td>
+<td>Enlarges small animals before labeling.</td>
+<td><code>./behaveai/bin/python -m pip install --no-build-isolation -r requirements/superres.txt</code></td>
+</tr>
+<tr>
+<td>CUDA extension</td>
+<td>Fills small holes in masks.</td>
+<td>See <a href="segmentation.html#segmentation-cuda-extension">Segmentation</a></td>
+</tr>
+<tr>
+<td>Test suite</td>
+<td>Runs the automated tests.</td>
+<td><code>./install.sh --dev</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Molmo, Real-ESRGAN and the tracking backbones can download files the first time they run. Run them once before you work offline.</p>
+<h2 id="installation-update">Update<a class="hash" href="#installation-update" aria-label="Link to this section">#</a></h2>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>cd BehaveAgent
+git pull
+./install.sh</code></pre></div>
+<p>Your experiments in <code>conversation_histories/</code>, the libraries and <code>config.env</code> stay in place. Record the version you use for a study with <code>git rev-parse HEAD</code>, and do not update in the middle of a study.</p>
+<h2 id="installation-remove">Remove<a class="hash" href="#installation-remove" aria-label="Link to this section">#</a></h2>
+<p>Everything is inside the BehaveAgent folder, except the settings file <code>~/.config/BehaveAgent/settings.json</code>. Copy <code>conversation_histories/</code> and the <a href="files.html#files-shared-libraries">library folders</a> to a safe place, then delete the BehaveAgent folder.</p><nav class="next" aria-label="Previous and next page"><a href="quickstart.html" class="only">Next: Your first analysis</a></nav></div><aside class="toc" aria-label="On this page"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div><ul><li><a href="#installation-requirements">Requirements</a></li><li><a href="#installation-install">Install</a></li><li class=sub><a href="#installation-1-install-the-system-packages">1. Install the system packages</a></li><li class=sub><a href="#installation-2-download-behaveagent">2. Download BehaveAgent</a></li><li class=sub><a href="#installation-3-run-the-installer">3. Run the installer</a></li><li class=sub><a href="#installation-4-download-the-segmentation-weights">4. Download the segmentation weights</a></li><li class=sub><a href="#installation-5-start">5. Start</a></li><li><a href="#installation-optional-components">Optional components</a></li><li><a href="#installation-update">Update</a></li><li><a href="#installation-remove">Remove</a></li></ul></aside></article></main></div><footer class="foot"><div class="wrap">
+<div><h2>Cite BehaveAgent</h2><p>Aljović A, Lin Z, Wang W, et al. An autonomous AI agent for universal behavior analysis. bioRxiv (2025). <a href="https://doi.org/10.1101/2025.05.15.653585">doi.org/10.1101/2025.05.15.653585</a></p></div>
+<div><h2>Documentation</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="commands.html">Commands</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/alms93/BehaveAgent">Source code on GitHub</a></li><li><a href="https://github.com/alms93/BehaveAgent/issues">Report a problem</a></li><li><a href="citation.html">Cite and license</a></li></ul></div>
+</div></footer>
+<dialog id="search" aria-label="Search the documentation"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><ul id="hits"></ul></dialog>
+<dialog id="zoom" aria-label="Enlarged picture"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></dialog>
+<template id="mouse-svg"><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></template>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/figures.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>

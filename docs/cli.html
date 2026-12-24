@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Command line, BehaveAgent documentation</title>
+<meta name="claude:search" content="The terminal interface has the same agent, tools, experiments and settings as the desktop app. Use it on a server, in scripts, or if you prefer to type.">
+<meta name="description" content="The terminal interface has the same agent, tools, experiments and settings as the desktop app. Use it on a server, in scripts, or if you prefer to type.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="icon" type="image/png" href="../assets/img/favicon.png">
+<link rel="preload" href="../assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="../assets/css/site.css">
+
+</head>
+<body class="" data-build="pages" data-root="../">
+<a class="skip" href="#main">Skip to the content</a>
+<header class="top"><div class="bar">
+<a class="brand" href="../index.html"><span class="logo"><img src="../assets/img/logo.png" width="42" height="42" alt=""><i class="lid"></i></span>BehaveAgent</a>
+<nav aria-label="Main"><a class="long" href="installation.html">Documentation</a><a class="long" href="troubleshooting.html">Troubleshooting</a><a class="long" href="https://github.com/alms93/BehaveAgent">GitHub</a></nav>
+<button class="find" type="button" aria-label="Search the documentation"><svg viewBox="0 0 20 20" width="20" height="20" aria-hidden="true"><circle cx="8.500" cy="8.500" r="6" fill="none" stroke="currentColor" stroke-width="2"/><path d="M13 13l5 5" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>Search</span><kbd>Ctrl K</kbd></button>
+<button class="icon" id="lamp" type="button"><svg class="moon" viewBox="0 0 22 22" aria-hidden="true"><path fill="currentColor" d="M18.800 13.900A8.300 8.300 0 0 1 8.100 3.200a8.300 8.300 0 1 0 10.700 10.700z"/></svg><svg class="sun" viewBox="0 0 22 22" aria-hidden="true" hidden><circle cx="11" cy="11" r="4.200" fill="currentColor"/><path d="M11 1.500v3M11 17.500v3M1.500 11h3M17.500 11h3M4.300 4.300l2.100 2.100M15.600 15.600l2.100 2.100M4.300 17.700l2.100-2.100M15.600 6.400l2.100-2.100" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg></button>
+</div></header>
+<div class="progress"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div></div><div class="docs"><nav class="side" aria-label="Documentation"><button class="menu" type="button" aria-expanded="false">All pages</button><div class="links"><h2>Get started</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="models.html">Connect models</a></li><li><a href="data.html">Add your data</a></li></ul><h2>Tutorial</h2><ul><li><a href="tutorial-open-field.html">Compare groups in the open field</a></li></ul><h2>Guides</h2><ul><li><a href="desktop.html">Desktop app</a></li><li><a href="cli.html" aria-current=page>Command line</a></li><li><a href="tracking.html">Pose tracking</a></li><li><a href="segmentation.html">Segmentation</a></li><li><a href="electrophysiology.html">Electrophysiology</a></li><li><a href="learning.html">Learning and libraries</a></li><li><a href="discovery.html">Discovery</a></li><li><a href="checking.html">Check an analysis</a></li></ul><h2>Reference</h2><ul><li><a href="commands.html">Commands</a></li><li><a href="settings-reference.html">Settings</a></li><li><a href="files.html">Files and outputs</a></li><li><a href="privacy.html">Data and privacy</a></li><li><a href="glossary.html">Glossary</a></li></ul><h2>Help</h2><ul><li><a href="troubleshooting.html">Troubleshooting</a></li></ul><h2>Project</h2><ul><li><a href="architecture.html">Architecture</a></li><li><a href="development.html">Development</a></li><li><a href="citation.html">Cite and license</a></li></ul></div></nav><main id="main"><article class="page" id="cli"><div class="text"><h1>Command line</h1>
+<p>The terminal interface has the same agent, tools, experiments and settings as the desktop app. Use it on a server, in scripts, or if you prefer to type.</p>
+<h2 id="cli-start">Start<a class="hash" href="#cli-start" aria-label="Link to this section">#</a></h2>
+<div class="code multi"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>./behaveagent                                      <span class="cm"># default experiment
+</span>./behaveagent --experiment demo                    <span class="cm"># open or create "demo"
+</span>./behaveagent --experiment demo --model gpt-5.4    <span class="cm"># use another model
+</span></code></pre></div>
+<div class="term"><pre tabindex="0"><i class="c-cyan b">BehaveAgent</i>
+Experiment: Open_field_study  Runtime: Direct API  Model: gpt-5.6-sol  Reasoning: high
+Type /help for commands. Agent/GPU progress is shown inline.</pre></div>
+<p>You can call the program by its full path from any folder. It always uses the BehaveAgent folder it belongs to.</p>
+<h2 id="cli-talk-to-the-agent">Talk to the agent<a class="hash" href="#cli-talk-to-the-agent" aria-label="Link to this section">#</a></h2>
+<p>Text that does not begin with <code>/</code> goes to the agent. Commands begin with <code>/</code>.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/add "/data/session 01.mp4"
+Inspect representative frames and identify the paradigm.
+/status
+/quit</code></pre></div>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Key</th>
+<th>Action</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>/</code></td>
+<td>Shows the commands</td>
+</tr>
+<tr>
+<td><code>Tab</code></td>
+<td>Completes a command, file, model or experiment name</td>
+</tr>
+<tr>
+<td><code>@</code></td>
+<td>Inserts a file from the experiment</td>
+</tr>
+<tr>
+<td><code>Ctrl+C</code></td>
+<td>Stops the running job</td>
+</tr>
+<tr>
+<td><code>//text</code></td>
+<td>Sends a message that begins with <code>/</code></td>
+</tr>
+</tbody>
+</table></div>
+<p><code>/help</code> lists all commands and <code>/help COMMAND</code> explains one of them. See the <a href="commands.html">command reference</a>.</p>
+<div class="term"><pre tabindex="0"><i class="c-5f87ff b">behave</i><i class="c-ff5f5f b">agent</i>&gt; /status
+┏━━━━━━━━━━━━━━━━━┳━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┓
+┃<i class=" b"> Field           </i>┃<i class=" b"> Value                                                                              </i>┃
+┡━━━━━━━━━━━━━━━━━╇━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━┩
+│ experiment      │ Open_field_study                                                                   │
+│ runtime         │ direct_api                                                                         │
+│ model           │ gpt-5.6-sol                                                                        │
+│ reasoning       │ high                                                                               │
+│ active video    │ /BehaveAgent/conversation_histories/Open_field_study/videos/Mouse_4_condition_B.m… │
+│ job             │ idle                                                                               │
+│ queued prompts  │ 0                                                                                  │
+│ pending actions │ none                                                                               │
+└─────────────────┴────────────────────────────────────────────────────────────────────────────────────┘</pre></div>
+<h2 id="cli-review-labeled-frames">Review labeled frames<a class="hash" href="#cli-review-labeled-frames" aria-label="Link to this section">#</a></h2>
+<p>With the default policy, the agent stops when labeled frames need a review. The review window opens on your desktop while the terminal stays available.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/reviews                          list the reviews
+/review open                      open the review window
+/review sheet                     write an overview picture
+/approve                          accept the labels and continue
+/reject                           cancel this training</code></pre></div>
+<p>On a server without a display, use the overview picture. You can also correct the points on another computer and import them:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/review sheet REVIEW_ID
+/review import REVIEW_ID corrected.npy
+/approve REVIEW_ID</code></pre></div>
+<p>A review stays available after you close BehaveAgent. It moves through the states <code>pending</code>, <code>open</code>, <code>approved</code>, <code>resuming</code> and <code>resumed</code>. If one shows <code>failed</code>, fix the cause and open it again with <code>/review open REVIEW_ID</code>.</p>
+<h2 id="cli-work-without-supervision">Work without supervision<a class="hash" href="#cli-work-without-supervision" aria-label="Link to this section">#</a></h2>
+<p><code>--prompt-once</code> runs one request and exits. It suits scripts, scheduled jobs and remote servers.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>./behaveagent --experiment demo --add <span class="st">"/data/session 01.mp4"</span> \
+  --prompt-once <span class="st">"Track the nose and tail base, then report the distance traveled."</span></code></pre></div>
+<p>The exit status tells your script what happened:</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Status</th>
+<th>Meaning</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>Done</td>
+</tr>
+<tr>
+<td>1</td>
+<td>An error occurred</td>
+</tr>
+<tr>
+<td>2</td>
+<td>A decision or review is needed. Open the experiment to answer</td>
+</tr>
+<tr>
+<td>130</td>
+<td>Interrupted with <code>Ctrl+C</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>By default the agent asks before it reuses a model or accepts a new definition, and the run then ends with status 2. Allow it to decide by itself before an unattended run:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set review/policy autonomous --global</code></pre></div>
+<p>Each decision is still recorded in the <a href="files.html#files-one-experiment">learning ledger</a>. Set the policy back to <code>ask</code> when you work interactively.</p>
+<h3 id="cli-process-many-recordings">Process many recordings<a class="hash" href="#cli-process-many-recordings" aria-label="Link to this section">#</a></h3>
+<p>One experiment per study is usually better than one per recording, because the agent can then compare groups and share one model. Add all files and send one request:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code><span class="cm">#!/usr/bin/env bash
+</span>set -euo pipefail
+cd ~/BehaveAgent
+
+args=()
+for video in /data/openfield/*.mp4; do args+=(--add "$video"); done
+
+./behaveagent --experiment openfield "${args[@]}" --prompt-once \
+  <span class="st">"Label 25 frames across these videos with nose, ears, body center and tail base. \
+Train one model, track all videos and save a CSV file with the distance per mouse."</span></code></pre></div>
+<h3 id="cli-remote-servers">Remote servers<a class="hash" href="#cli-remote-servers" aria-label="Link to this section">#</a></h3>
+<p>Run long jobs inside <code>tmux</code>, so that they continue when the connection closes:</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>ssh lab-workstation
+tmux new -s behaveagent
+cd BehaveAgent &amp;&amp; ./behaveagent --experiment demo</code></pre></div>
+<p>Leave with <code>Ctrl+B</code>, then <code>D</code>. Return with <code>tmux attach -t behaveagent</code>.</p>
+<h2 id="cli-launch-options">Launch options<a class="hash" href="#cli-launch-options" aria-label="Link to this section">#</a></h2>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Option</th>
+<th>Effect</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>--experiment ID</code></td>
+<td>Opens or creates an experiment</td>
+</tr>
+<tr>
+<td><code>--experiments-dir PATH</code></td>
+<td>Uses another folder for experiments</td>
+</tr>
+<tr>
+<td><code>--settings-path PATH</code></td>
+<td>Uses another settings file</td>
+</tr>
+<tr>
+<td><code>--model MODEL_ID</code></td>
+<td>Sets the model for this session</td>
+</tr>
+<tr>
+<td><code>--runtime direct</code> or <code>codex</code></td>
+<td>Uses your keys or the Codex subscription</td>
+</tr>
+<tr>
+<td><code>--codex-model MODEL_ID</code></td>
+<td>Sets the Codex model for this session</td>
+</tr>
+<tr>
+<td><code>--no-auto-open-reviews</code></td>
+<td>Leaves reviews pending until you open them</td>
+</tr>
+<tr>
+<td><code>--no-color</code></td>
+<td>Turns off colors</td>
+</tr>
+<tr>
+<td><code>--prompt TEXT</code></td>
+<td>Sends a first message and stays open</td>
+</tr>
+<tr>
+<td><code>--prompt-once TEXT</code></td>
+<td>Runs one message, saves and exits</td>
+</tr>
+<tr>
+<td><code>--add PATH</code></td>
+<td>Adds a file first. Repeat it for several files</td>
+</tr>
+<tr>
+<td><code>--discovery-once [GOAL]</code></td>
+<td>Runs <a href="discovery.html">Discovery</a> once and exits</td>
+</tr>
+<tr>
+<td><code>--discovery-profile PROFILE</code></td>
+<td><code>medium</code>, <code>high</code>, <code>max</code> or <code>ultimate</code></td>
+</tr>
+<tr>
+<td><code>--discovery-parallel N</code></td>
+<td>Number of analyses at the same time, 1 to 6</td>
+</tr>
+<tr>
+<td><code>--discovery-validation MODE</code></td>
+<td><code>exploratory</code> or <code>strict</code></td>
+</tr>
+<tr>
+<td><code>--discovery-resume RUN_DIR</code></td>
+<td>Continues a saved Discovery run</td>
+</tr>
+<tr>
+<td><code>--discovery-dataset-memory</code></td>
+<td>Uses definitions and findings of earlier runs</td>
+</tr>
+<tr>
+<td><code>--discovery-fresh</code></td>
+<td>Starts without earlier runs</td>
+</tr>
+</tbody>
+</table></div>
+<h2 id="cli-see-more-or-less-detail">See more or less detail<a class="hash" href="#cli-see-more-or-less-detail" aria-label="Link to this section">#</a></h2>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set cli/show_tool_details true
+/settings set tracking/verbose_diagnostics true</code></pre></div>
+<p>The first setting prints the full output of each tool. The second one prints prompts, model replies and training logs during tracking. Warnings and Python errors are written to <code>cli.log</code> next to the settings file, by default <code>~/.config/BehaveAgent/cli.log</code>.</p><nav class="next" aria-label="Previous and next page"><a href="desktop.html">Previous: Desktop app</a><a href="tracking.html">Next: Pose tracking</a></nav></div><aside class="toc" aria-label="On this page"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div><ul><li><a href="#cli-start">Start</a></li><li><a href="#cli-talk-to-the-agent">Talk to the agent</a></li><li><a href="#cli-review-labeled-frames">Review labeled frames</a></li><li><a href="#cli-work-without-supervision">Work without supervision</a></li><li class=sub><a href="#cli-process-many-recordings">Process many recordings</a></li><li class=sub><a href="#cli-remote-servers">Remote servers</a></li><li><a href="#cli-launch-options">Launch options</a></li><li><a href="#cli-see-more-or-less-detail">See more or less detail</a></li></ul></aside></article></main></div><footer class="foot"><div class="wrap">
+<div><h2>Cite BehaveAgent</h2><p>Aljović A, Lin Z, Wang W, et al. An autonomous AI agent for universal behavior analysis. bioRxiv (2025). <a href="https://doi.org/10.1101/2025.05.15.653585">doi.org/10.1101/2025.05.15.653585</a></p></div>
+<div><h2>Documentation</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="commands.html">Commands</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
+<div><h2>Project</h2><ul><li><a href="https://github.com/alms93/BehaveAgent">Source code on GitHub</a></li><li><a href="https://github.com/alms93/BehaveAgent/issues">Report a problem</a></li><li><a href="citation.html">Cite and license</a></li></ul></div>
+</div></footer>
+<dialog id="search" aria-label="Search the documentation"><input type="search" placeholder="Search the documentation" aria-label="Search the documentation" autocomplete="off" spellcheck="false"><ul id="hits"></ul></dialog>
+<dialog id="zoom" aria-label="Enlarged picture"><img alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw="></dialog>
+<template id="mouse-svg"><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></template>
+<script src="../assets/js/search-index.js"></script>
+<script src="../assets/js/data.js"></script>
+<script src="../assets/js/figures.js"></script>
+<script src="../assets/js/site.js"></script>
+</body>
+</html>
