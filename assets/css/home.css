@@ -24,14 +24,15 @@
 .line .lead{font-size:19px;max-width:26em}
 .line .hero .words>*+*{margin-top:24px}
 .acts{display:flex;flex-wrap:wrap;gap:12px 26px;align-items:center}
-.quiet{min-height:48px;padding:0;border:0;background:none;font-weight:650;cursor:pointer;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:.28em}
-.quiet:hover{text-decoration-thickness:3px}
-.animal{position:relative;aspect-ratio:1.26}
-.topic{position:absolute;z-index:2;color:inherit;font-weight:650;font-size:18px;line-height:1.25}
-.topic.t1{left:0;top:0;max-width:48%}
-.topic.t2{left:58%;top:0}
-.topic.t3{left:28px;top:55%}
-.key{position:absolute;left:28px;bottom:0;display:flex;gap:18px;font-size:15px;line-height:1.3;white-space:nowrap}
+.promo video{display:block;width:100%;height:auto;aspect-ratio:16/9;border-radius:8px;background:#0c1a33}
+/* small drawings of the line next to the titles */
+.head{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
+.head h2{margin:0;min-width:0}
+.mark{flex:none}
+.mouse-mark{width:clamp(66px,6vw,86px);aspect-ratio:1.5;margin-top:8px}
+.loop-mark{width:72px;height:72px;margin:26px -22px 0 48px}
+.disc{position:relative;aspect-ratio:1.75}
+.key{position:absolute;left:0;bottom:0;display:flex;gap:18px;font-size:15px;line-height:1.3;white-space:nowrap}
 .key span{display:flex;align-items:center;gap:7px}
 .key i{width:11px;height:11px;border:2px solid var(--teal);border-radius:50%}
 .key .yes{background:var(--teal)}
@@ -58,7 +59,6 @@
 .line .pair.flip{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .fact{display:flex;align-items:baseline;gap:12px}
 .fact b{flex:none;font-size:33px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
-.tally b{min-width:1.35em}
 .line .fact+.fact{margin-top:6px}
 .rear>p{margin:0;font-weight:600;font-size:17px}
 [data-at=rear]{height:88px;margin:18px 0 26px}
@@ -68,9 +68,10 @@
 .pick button{min-height:44px;padding:0 clamp(11px,3.6vw,20px);border:0;border-radius:22px;background:none;cursor:pointer;font-weight:600;font-size:17px;white-space:nowrap}
 .pick button:is([aria-pressed=true],[aria-selected=true]){background:var(--fill);color:var(--on)}
 .rear .pick{margin-bottom:34px}
-.long .pair{align-items:end}
-.tally .fact{margin:0}
-[data-at=lfp]{height:clamp(120px,14vw,190px);margin:36px 0 18px}
+.tally{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px;margin-top:30px}
+.line .tally .fact{display:block;margin:0;font-size:17px;line-height:1.35}
+.tally .fact b{display:block}
+[data-at=lfp]{height:clamp(120px,14vw,190px);margin:104px 0 18px}
 blockquote{padding:0;font-size:22px;line-height:1.42;letter-spacing:-.008em}
 .proof img{width:100%;border-radius:4px}
 .apphead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:20px 40px;margin-bottom:34px}
@@ -88,21 +89,23 @@ blockquote{padding:0;font-size:22px;line-height:1.42;letter-spacing:-.008em}
 .setup ul{padding-left:1.1em}
 .setup li+li{margin-top:8px}
 
-@media(min-width:1001px){.line .hero .acts{flex-direction:column;align-items:center;width:fit-content;gap:6px}.line .hero{align-items:end}.line .hero .animal{width:100%;aspect-ratio:1.9;justify-self:end}}
 @media(max-width:920px){.home .find{width:44px}}
 @media(max-width:1000px){
   .line{--gap:104px;font-size:18px}
   .line,.home :is(.bar,.foot .wrap){padding-inline:30px}
   .pair,.line .pair.flip,.line .hero,.line .setup .pair.flip{grid-template-columns:minmax(0,1fr);gap:44px}
   .line .hero{gap:20px}
-  .animal{width:min(100%,680px);margin-top:20px}
+  .head{justify-content:flex-start;gap:28px}
+  .loop-mark{margin-right:48px}
   .line .species{grid-template-columns:minmax(0,1fr);gap:44px}
   .line .long .pair{gap:24px}
   .line .lead{font-size:19px}
   .setup .pair{margin-top:22px}}
 @media(max-width:600px){
   .thread{--w:2.6}.thread text{font-size:15px}
-  .animal{aspect-ratio:.8}.topic{font-size:16px}.topic.t2{left:54%}.key{gap:13px;font-size:14px}
+  .key{gap:13px;font-size:14px}.disc{aspect-ratio:1.15}
+  .head{justify-content:space-between;gap:12px}.mouse-mark{width:70px}.loop-mark{width:52px;height:52px;margin:10px 6px 0 0}
+  .tally{gap:12px}.line .tally .fact{font-size:16px}
   .pick button{font-size:16px}
   .trio{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
   .trio .hg{grid-area:1/1}.trio .ht{grid-area:1/2;margin-top:0;align-self:end}.trio h3{font-size:21px}
