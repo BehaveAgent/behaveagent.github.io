@@ -50,10 +50,11 @@
 .trio .by{grid-area:7/1/auto/-1;margin-top:6px;font-size:17px;line-height:1.35;font-weight:650}
 .tile{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden}
 .tile :is(img,video,svg){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
-.tile g{opacity:0;transition:opacity .25s}
-.tile g.on{opacity:1}
-.tile line{stroke:#10303d;stroke-width:.7}
-.tile circle{stroke:#fff;stroke-width:.6}
+.stack{position:relative;aspect-ratio:1}
+.card{position:absolute;left:calc(var(--n)*4%);top:calc(var(--n)*4%);width:84%;height:84%;border-radius:5px;background:0 0/500% 100%;box-shadow:0 0 0 1.5px var(--bg),0 2px 9px #10303d59}
+.card svg{display:block;width:100%;height:100%}
+.card line{stroke:#10303d;stroke-width:.7}
+.card circle{stroke:#fff;stroke-width:.6}
 .line .pair.flip{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .fact{display:flex;align-items:baseline;gap:12px}
 .fact b{flex:none;font-size:33px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}

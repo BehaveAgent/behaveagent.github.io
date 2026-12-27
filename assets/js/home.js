@@ -122,15 +122,34 @@ function paint() {
   const u = clamp(G - INDEX.walk), w = els.walk, len = parts[INDEX.walk].len;
   if (u > 0) { const s = Math.max(6, u * len), p = w.getPointAtLength(s), q = w.getPointAtLength(s - 6); els.walker.setAttribute('transform', `translate(${n(p.x)} ${n(p.y)}) rotate(${n(Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI + 90)})`); }
   els.walker.style.opacity = u > 0 && G < INDEX.walk + 1.02 ? 1 : 0; els.walker.classList.toggle('run', u > 0 && u < 1);
-  labels.forEach(p => p.forEach((g, i) => g.classList.toggle('on', G > INDEX.walk - .6 + .55 * i / p.length)));
 }
 
-/* Three species: the points appear one by one when the line arrives. The clips play while they are visible */
-const labels = $$('[data-points]', box).map(e => {
-  const { points, bones } = window.BA.species[e.dataset.points], r = points.length < 9 ? 2.2 : 1.45;
-  e.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 100" aria-hidden="true">${bones.map(([i, j]) => `<g data-n="${Math.max(i, j)}"><line x1="${points[i][0]}" y1="${points[i][1]}" x2="${points[j][0]}" y2="${points[j][1]}"/></g>`).join('')}${points.map(([x, y, c], i) => `<g data-n="${i}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/></g>`).join('')}</svg>`);
-  return $$('g', e).sort((a, b) => a.dataset.n - b.dataset.n);
+/* Three species: five annotated frames land on a stack, the points appear on each one, then the finished stack stays still. It plays once, only while it is visible */
+const CARD = 1.35, END = 5 * CARD, ease = u => 1 - (1 - clamp(u)) ** 3;
+const stacks = $$('[data-points]', box).map((e, k) => {
+  const { bones, colors, frames } = window.BA.species[e.dataset.points], src = $('img', e).src, r = colors.length < 9 ? 2.3 : 1.6;
+  const cards = frames.map((P, i) => {
+    const c = document.createElement('div'); c.className = 'card'; c.style.setProperty('--n', i); c.style.backgroundImage = `url("${src}")`; c.style.backgroundPosition = `${i * 25}% 0`;
+    c.innerHTML = `<svg viewBox="0 0 100 100" aria-hidden="true">${bones.map(([a, b]) => `<line data-n="${Math.max(a, b)}" x1="${P[a][0]}" y1="${P[a][1]}" x2="${P[b][0]}" y2="${P[b][1]}"/>`).join('')}${P.map(([x, y], j) => `<circle data-n="${j}" cx="${x}" cy="${y}" r="${r}" fill="${colors[j]}"/>`).join('')}</svg>`;
+    e.append(c); return { c, marks: $$('[data-n]', c) };
+  });
+  const draw = t => cards.forEach(({ c, marks }, i) => {
+    const land = i ? ease((t - i * CARD) / .5) : 1, u = clamp((t - i * CARD - .4) / .65);
+    c.style.opacity = Math.min(1, land * 1.6); c.style.transform = land < 1 ? `translate(${n(10 * (1 - land))}%,${n(-8 * (1 - land))}%) rotate(${n(5 * (1 - land))}deg)` : '';
+    marks.forEach(m => { m.style.opacity = clamp((u * (colors.length + 2) - m.dataset.n) / 2); });
+  });
+  draw(calm.matches ? END : 0); return { e, draw, t: -.25 * k, on: false };
 });
+let ran = 0, last = 0;
+function run(now) {
+  const dt = Math.min(.1, (now - last) / 1000); last = now; ran = 0;
+  stacks.forEach(s => { if (s.on && s.t < END) { s.t += dt; s.draw(s.t); } });
+  start();
+}
+function start() { if (!ran && !calm.matches && stacks.some(s => s.on && s.t < END)) ran = requestAnimationFrame(run); }
+const near = new IntersectionObserver(list => { list.forEach(({ target, isIntersecting }) => { stacks.find(s => s.e === target).on = isIntersecting; }); if (!ran) last = performance.now(); start(); }, { threshold: .6 });
+stacks.forEach(s => near.observe(s.e));
+calm.addEventListener('change', () => { if (calm.matches) stacks.forEach(s => s.draw(s.t = END)); else { last = performance.now(); start(); } });
 const seen = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting: on }) => { if (on && !calm.matches) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 });
 $$('.trio video', box).forEach(v => seen.observe(v));
 

@@ -9,7 +9,7 @@
 <link rel="icon" type="image/png" href="assets/img/favicon.png">
 <link rel="preload" href="assets/fonts/schibsted-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="assets/css/site.css?v=e73875c6">
-<link rel="stylesheet" href="assets/css/home.css?v=75145cca">
+<link rel="stylesheet" href="assets/css/home.css?v=26cd8b8a">
 </head>
 <body class="home" data-build="pages" data-root="">
 <a class="skip" href="#main">Skip to the content</a>
@@ -47,15 +47,15 @@
   <h3 class="hg">Autonomous annotation</h3>
   <h3 class="ht">Tracking</h3>
   <h4 style="--i:0">Mouse</h4>
-  <div class="tile ground" style="--i:0" data-points="mouse"><img src="assets/img/annotated-mouse.webp" width="480" height="480" alt="Video frame of a mouse with 5 labeled points"></div>
+  <div class="ground stack" style="--i:0" data-points="mouse" role="img" aria-label="Five video frames of a mouse, stacked one by one, each with 5 points that BehaveAgent annotated"><img src="assets/img/stack-mouse-wide.webp" width="2000" height="400" alt="" hidden></div>
   <div class="tile track" style="--i:0"><video src="assets/media/track-mouse.mp4" poster="assets/img/track-mouse.jpg" width="480" height="480" muted loop playsinline preload="metadata" aria-label="Video of the tracked mouse and its path"></video></div>
   <p class="src" style="--i:0">Video: M. Sheng Lab / P. Kunwar</p>
   <h4 style="--i:1">Zebrafish larva</h4>
-  <div class="tile ground" style="--i:1" data-points="fish"><img src="assets/img/ground-fish.webp" width="480" height="480" alt="Video frame of a zebrafish larva with 15 labeled points on the eyes, body and tail"></div>
+  <div class="ground stack" style="--i:1" data-points="fish" role="img" aria-label="Five video frames of a zebrafish larva, stacked one by one, each with 15 points that BehaveAgent annotated on the eyes, body and tail"><img src="assets/img/stack-fish.webp" width="2000" height="400" alt="" hidden></div>
   <div class="tile track" style="--i:1"><video src="assets/media/track-fish.mp4" poster="assets/img/track-fish.jpg" width="480" height="480" muted loop playsinline preload="metadata" aria-label="Video of the tracked zebrafish larva and its path"></video></div>
   <p class="src" style="--i:1">Video: <a href="https://doi.org/10.1523/ENEURO.0071-26.2026">Scholz et al. 2026</a></p>
   <h4 style="--i:2">Two flies</h4>
-  <div class="tile ground" style="--i:2" data-points="fly"><img src="assets/img/ground-fly.webp" width="480" height="480" alt="Video frame of two flies with 13 labeled points on each fly"></div>
+  <div class="ground stack" style="--i:2" data-points="fly" role="img" aria-label="Five video frames of two flies, stacked one by one, each with 13 points that BehaveAgent annotated on each fly"><img src="assets/img/stack-fly.webp" width="2000" height="400" alt="" hidden></div>
   <div class="tile track" style="--i:2"><video src="assets/media/track-fly.mp4" poster="assets/img/track-fly.jpg" width="480" height="480" muted loop playsinline preload="metadata" aria-label="Video of the two tracked flies and their paths"></video></div>
   <p class="src" style="--i:2">Video: <a href="https://doi.org/10.1007/978-3-319-10605-2_50">Eyjolfsdottir et al. 2014</a></p>
   <p class="by">Annotation and tracking: BehaveAgent</p>
@@ -163,8 +163,8 @@ cd BehaveAgent
 <template id="mouse-svg"><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></template>
 <script src="assets/js/film.js?v=fce0dbbd"></script>
 <script src="assets/js/search-index.js?v=21d7f888"></script>
-<script src="assets/js/data.js?v=7c506c58"></script>
-<script src="assets/js/home.js?v=ce68bf06"></script>
+<script src="assets/js/data.js?v=f7c77a73"></script>
+<script src="assets/js/home.js?v=87ada636"></script>
 <script src="assets/js/site.js?v=248dae3e"></script>
 </body>
 </html>
