@@ -1,4 +1,4 @@
-// Landing page: one line draws an overview (pose, learning, discovery), then the path of the mouse, its behavior and its brain signal,
+// Landing page: one line draws an overview (pose, learning, discovery), then leads from the labels of three species to their tracks, to behavior and to a brain signal,
 // then circles an error, frames the app and ends as the cursor of the install command.
 // All data come from saved recordings and BehaveAgent runs (js/data.js). The layout is plain CSS.
 // The line is computed from the positions of the elements marked with data-at.
@@ -37,7 +37,7 @@ const els = {};
 function build() {
   const W = box.clientWidth, pad = parseFloat(getComputedStyle(box).paddingLeft), slim = matchMedia('(max-width:1000px)').matches, off = Math.min(36, pad * .56), lo = pad - off, hi = W - pad + off, R1 = slim ? 18 : 44;
   svg.setAttribute('viewBox', `0 0 ${W} ${box.clientHeight}`);
-  const A = at('animal'), P = at('arena'), E = at('rear'), S = at('lfp'), Q = at('proof'), V = at('frame'), C = at('prompt');
+  const A = at('animal'), P = at('trio'), E = at('rear'), S = at('lfp'), Q = at('proof'), V = at('frame'), C = at('prompt');
   // overview: the mouse on the left, the learning loop on the right, the Discovery run below
   const xs = L.body.map(p => p[0]), ys = L.body.map(p => p[1]), x0 = Math.min(...xs), y0 = Math.min(...ys), tx = Math.max(...L.tail.map(p => p[0])) - x0, ty = L.tail.at(-1)[1] - y0;
   const t1 = at('t1'), t2 = at('t2'), t3 = at('t3'), key = at('key'), small = A.w < 480, head = Math.max(t1.b, t2.b), ym = t3.y - 14, by = ym - 30, xl = A.x + 2, xr = A.r - 2;
@@ -53,15 +53,16 @@ function build() {
   DISC.h.forEach(h => { if (h.born === null) return; if (!h.follow) lane = LANES[h.id]; const y = yd + lane * gap, c = h.follow ? GOLD : TEAL, x = X(h.end);
     const d = h.follow ? poly([[X(from) + dot, y], [x - dot, y]]) : `M${n(X(.5))} ${n(yd)}C${n(X(.95))} ${n(yd)} ${n(X(.8))} ${n(y)} ${n(X(1.3))} ${n(y)}L${n(x - dot)} ${n(y)}`;
     twigs += `<path d="${d}" style="stroke:${c}"/><circle cx="${n(x)}" cy="${n(y)}" r="${n(dot)}" style="fill:${h.out === 'Supported' ? c : 'var(--bg)'};stroke:${c};stroke-width:2"/>`; from = h.end; });
-  const walk = L.walk.map(p => [P.x + p[0] * P.w, P.y + p[1] * P.w]), a = walk[0], z = walk.at(-1);
+  // from the labels to the tracks: between the two rows, on phones between the two columns
+  const o = box.getBoundingClientRect(), [gr, tr] = ['.ground', '.track'].map(s => $('.trio ' + s, box).getBoundingClientRect()), cols = tr.left > gr.right, mx = (gr.right + tr.left) / 2 - o.left, my = gr.bottom - o.top + 28;
+  const walk = cols ? [[mx, P.y - 20], [mx, P.b + 20]] : [[P.r, my], [slim ? lo : P.x - off, my]], a = walk[0], z = walk[1];
   const yb = E.b, hb = E.h, amp = Math.max(...F.mPFC.map(Math.abs)), lf = F.mPFC.map((v, i) => [S.x + i / (F.mPFC.length - 1) * S.w, S.y + S.h / 2 - v / amp * S.h * .48]);
   const words = i => { const s = $$(':scope > section', box)[i], o = box.getBoundingClientRect(), e = s.getBoundingClientRect(); return { y: e.top - o.top + parseFloat(getComputedStyle(s).paddingTop), b: e.bottom - o.top }; };
   const s2 = words(1), s3 = words(2), s4 = words(3), s5 = words(4), s6 = words(5);
-  const link1 = `M${n(tx1)} ${n(yd)}Q${n(xr)} ${n(yd)} ${n(xr)} ${n(yd + 24)}L${n(xr)} ${n(A.b)}` + (slim ? `C${n(xr)} ${n(A.b + 50)} ${n(a[0] + P.w * .42)} ${n(P.y - 6)} ${n(a[0])} ${n(a[1])}`
-    : `C${n(xr)} ${n(A.b + 80)} ${n(a[0] + P.w * .62)} ${n(P.y - P.w * .18)} ${n(a[0])} ${n(a[1])}`);
+  const link1 = `M${n(tx1)} ${n(yd)}Q${n(xr)} ${n(yd)} ${n(xr)} ${n(yd + 24)}L${n(xr)} ${n(A.b)}` + `C${n(xr)} ${n(A.b + 40)} ${n(hi)} ${n(A.b + 30)} ${n(hi)} ${n(A.b + 70)}` + route([[hi, A.b + 70], [hi, a[1]], a], R1).replace('M', 'L');
   const gx = (at('rear').x + $$(':scope > section', box)[2].firstElementChild.getBoundingClientRect().right - box.getBoundingClientRect().left) / 2;
-  const link2 = slim ? route([z, [z[0], P.b + 21], [hi, P.b + 21], [hi, (s2.b + s3.y) / 2], [lo, (s2.b + s3.y) / 2], [lo, yb], [E.x, yb]], R1)
-    : `M${n(z[0])} ${n(z[1])}C${n(z[0] + 4)} ${n(P.b + (s3.y - P.b) * .75)} ${n(gx)} ${n(P.b + (s3.y - P.b) * .3)} ${n(gx)} ${n(Math.max(s3.y + 20, P.b + 90))}L${n(gx)} ${n(yb - R1)}Q${n(gx)} ${n(yb)} ${n(Math.min(gx + R1, E.x))} ${n(yb)}L${n(E.x)} ${n(yb)}`;
+  const link2 = slim ? route(cols ? [z, [mx, P.b + 40], [lo, P.b + 40], [lo, yb], [E.x, yb]] : [z, [lo, yb], [E.x, yb]], R1)
+    : `M${n(z[0])} ${n(z[1])}L${n(z[0])} ${n(P.b - 30)}C${n(z[0])} ${n(P.b + (s3.y - P.b) * .75)} ${n(gx)} ${n(P.b + (s3.y - P.b) * .3)} ${n(gx)} ${n(Math.max(s3.y + 20, P.b + 90))}L${n(gx)} ${n(yb - R1)}Q${n(gx)} ${n(yb)} ${n(Math.min(gx + R1, E.x))} ${n(yb)}L${n(E.x)} ${n(yb)}`;
   const mid = (s3.b + s4.y) / 2, link3 = route([[E.r, yb], [hi, yb], [hi, mid], [lo, mid], [lo, lf[0][1]], lf[0]], R1);
   // the wrong nose: a loop around it, like the lens of a magnifier
   const nx = Q.x + Q.w * .592, ny = Q.y + Q.h * .699, r = Q.w * .075, e = lf.at(-1), low = (s5.b + s6.y) / 2;
@@ -72,14 +73,14 @@ function build() {
   const mk = (name, color, d, sec, from, to) => ({ name, color, d, sec, from, to });
   parts = [
     mk('skin', INK, skin, 1.1, -9, -8), mk('tail', INK, smooth(tail), .45, -8, -7), mk('into', ROSE, into, .4, -7, -6), mk('loop', ROSE, loop, 1.1, -6, -5), mk('back', TEAL, back, .9, -5, -4), mk('trunk', TEAL, trunk, 1.9, -4, -3),
-    mk('link1', BLUE, link1, .7, A.b, P.y + P.h * .2),
-    mk('walk', BLUE, poly(walk), 4.2, P.y + P.h * .2, P.b), mk('link2', ROSE, link2, .7, P.b, yb - 40), mk('rear', ROSE, steps(rule, E.x, E.w, yb, hb), 1.3, yb - 40, yb + 60),
+    mk('link1', BLUE, link1, .9, A.b, a[1]),
+    mk('walk', BLUE, poly(walk), 1.8, a[1], a[1] + P.h * .2), mk('link2', ROSE, link2, .9, P.b, yb - 40), mk('rear', ROSE, steps(rule, E.x, E.w, yb, hb), 1.3, yb - 40, yb + 60),
     mk('link3', TEAL, link3, .9, yb + 60, S.y), mk('lfp', TEAL, poly(lf), 1.6, S.y, S.b), mk('link4', RED, link4, .9, S.b, ny + r), mk('link5', INK, link5, .7, ny + r, V.y + V.h * .3),
     mk('frame', INK, frame, 1.1, V.y + V.h * .3, V.b), mk('link6', INK, link6, .7, V.b, uy), mk('cursor', INK, cursor, .3, uy, uy + 10)];
   if (!els.skin) {
     const NS = 'http://www.w3.org/2000/svg', add = (tag, cls, to = svg) => { const x = document.createElementNS(NS, tag); if (cls) x.setAttribute('class', cls); to.append(x); return x; };
     els.fill = add('path', 'skin'); els.clip = add('rect', '', add('clipPath')); els.clip.parentNode.id = 'grow'; els.twigs = add('g'); els.twigs.setAttribute('clip-path', 'url(#grow)'); els.twigs.style.setProperty('--w', 2); [...parts].reverse().forEach(p => { els[p.name] = add('path', p.name === 'cursor' ? 'cursor' : ''); els[p.name].style.stroke = p.color; });
-    els.walk.style.setProperty('--w', 1.9); els.lfp.style.setProperty('--w', 2.4);
+    els.lfp.style.setProperty('--w', 2.4);
     els.bones = BONES.map(() => add('path', 'bone kp')); els.dots = KP.map(c => { const g = add('g', 'kp'), d = add('circle', '', g); d.setAttribute('fill', c); return g; });
     els.stops = ['Teach', 'Save', 'Reuse'].map(t => { const g = add('g', 'kp'), d = add('circle', '', g); d.setAttribute('r', 6.5); d.setAttribute('fill', ROSE); add('text', '', g).textContent = t; return g; });
     els.hours = add('g', 'kp'); add('text', '', els.hours).textContent = 'Hours';
@@ -121,8 +122,17 @@ function paint() {
   const u = clamp(G - INDEX.walk), w = els.walk, len = parts[INDEX.walk].len;
   if (u > 0) { const s = Math.max(6, u * len), p = w.getPointAtLength(s), q = w.getPointAtLength(s - 6); els.walker.setAttribute('transform', `translate(${n(p.x)} ${n(p.y)}) rotate(${n(Math.atan2(p.y - q.y, p.x - q.x) * 180 / Math.PI + 90)})`); }
   els.walker.style.opacity = u > 0 && G < INDEX.walk + 1.02 ? 1 : 0; els.walker.classList.toggle('run', u > 0 && u < 1);
-  $('#px').textContent = Math.round((u || (G < INDEX.walk ? 0 : 1)) * L.px).toLocaleString('en-US') + ' px';
+  labels.forEach(p => p.forEach((g, i) => g.classList.toggle('on', G > INDEX.walk - .6 + .55 * i / p.length)));
 }
+
+/* Three species: the points appear one by one when the line arrives. The clips play while they are visible */
+const labels = $$('[data-points]', box).map(e => {
+  const { points, bones } = window.BA.species[e.dataset.points], r = points.length < 9 ? 2.2 : 1.45;
+  e.insertAdjacentHTML('beforeend', `<svg viewBox="0 0 100 100" aria-hidden="true">${bones.map(([i, j]) => `<g data-n="${Math.max(i, j)}"><line x1="${points[i][0]}" y1="${points[i][1]}" x2="${points[j][0]}" y2="${points[j][1]}"/></g>`).join('')}${points.map(([x, y, c], i) => `<g data-n="${i}"><circle cx="${x}" cy="${y}" r="${r}" fill="${c}"/></g>`).join('')}</svg>`);
+  return $$('g', e).sort((a, b) => a.dataset.n - b.dataset.n);
+});
+const seen = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting: on }) => { if (on && !calm.matches) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 });
+$$('.trio video', box).forEach(v => seen.observe(v));
 
 /* The rule: the steps and the score change together */
 $('#rater').innerHTML = rater.map(([a, b]) => `<i style="left:${(a - T0) / (T1 - T0) * 100}%;width:${(b - a) / (T1 - T0) * 100}%"></i>`).join('');
@@ -136,15 +146,6 @@ let turn; $$('#rule button').forEach(b => b.addEventListener('click', () => {
 /* Desktop app or terminal */
 const tabs = $$('[role=tab]', box), choose = i => tabs.forEach((x, j) => { x.setAttribute('aria-selected', j === i); x.tabIndex = j === i ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = j !== i; });
 tabs.forEach((x, i) => { x.addEventListener('click', () => choose(i)); x.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { choose(1 - i); tabs[1 - i].focus(); } }); });
-
-/* Promo video. The YouTube player is loaded only after a click and removed when the window closes */
-const reel = $('#film'), yt = $('.yt', reel);
-$('#watch').addEventListener('click', () => {
-  reel.showModal(); if (!yt) { $('video', reel).play().catch(() => {}); return; }
-  const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.youtube}?autoplay=1&rel=0&playsinline=1`; f.title = 'Video about BehaveAgent';
-  f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true; yt.replaceChildren(f);
-});
-reel.addEventListener('close', () => { if (yt) yt.replaceChildren(); else $('video', reel).pause(); }); reel.addEventListener('click', e => { if (e.target === reel) reel.close(); });
 
 const fit = () => { if (box.clientWidth) build(); };
 new ResizeObserver(fit).observe(box); document.fonts?.ready.then(fit); addEventListener('scroll', aim, { passive: true }); addEventListener('ba-view', fit);

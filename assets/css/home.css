@@ -37,12 +37,26 @@
 .key .yes{background:var(--teal)}
 .key .more{width:18px;height:0;border:0;border-top:3px solid var(--gold);border-radius:0}
 .line section[id]{scroll-margin-top:-48px}
-.arena{aspect-ratio:1;width:100%;max-width:470px}
-.arena+.words{align-self:start;padding-top:88px}
+.line .species{grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(56px,6.6vw,96px)}
+.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px 14px}
+.trio :is(h3,h4,p){margin:0}
+.trio h3{grid-column:1/-1;font-size:24px;line-height:1.2;letter-spacing:-.015em}
+.trio h4{grid-area:2/calc(var(--i) + 1);font-size:17px;line-height:1.3;font-weight:600}
+.trio .hg{grid-row:1}.trio .ht{grid-row:4;margin-top:44px}
+.trio .ground{grid-area:3/calc(var(--i) + 1)}
+.trio .track{grid-area:5/calc(var(--i) + 1)}
+.trio .src{grid-area:6/calc(var(--i) + 1);font-size:15px;line-height:1.35}
+.trio .src a{color:inherit}
+.tile{position:relative;aspect-ratio:1;border-radius:6px;overflow:hidden}
+.tile :is(img,video,svg){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover}
+.tile g{opacity:0;transition:opacity .25s}
+.tile g.on{opacity:1}
+.tile line{stroke:#10303d;stroke-width:.7}
+.tile circle{stroke:#fff;stroke-width:.6}
+.slow{position:absolute;left:6px;top:6px;padding:2px 7px;border-radius:4px;background:#10303d;color:#fff;font-size:13px;line-height:1.35;font-weight:600}
 .line .pair.flip{grid-template-columns:minmax(0,5fr) minmax(0,6fr)}
 .fact{display:flex;align-items:baseline;gap:12px}
 .fact b{flex:none;font-size:33px;line-height:1.1;letter-spacing:-.02em;white-space:nowrap}
-#px{min-width:4.45em}
 .tally b{min-width:1.35em}
 .line .fact+.fact{margin-top:6px}
 .rear>p{margin:0;font-weight:600;font-size:17px}
@@ -81,7 +95,7 @@ blockquote{padding:0;font-size:22px;line-height:1.42;letter-spacing:-.008em}
   .pair,.line .pair.flip,.line .hero,.line .setup .pair.flip{grid-template-columns:minmax(0,1fr);gap:44px}
   .line .hero{gap:20px}
   .animal{width:min(100%,680px);margin-top:20px}
-  .arena{max-width:none}.arena+.words{padding-top:0}
+  .line .species{grid-template-columns:minmax(0,1fr);gap:44px}
   .line .long .pair{gap:24px}
   .line .lead{font-size:19px}
   .setup .pair{margin-top:22px}}
@@ -89,6 +103,11 @@ blockquote{padding:0;font-size:22px;line-height:1.42;letter-spacing:-.008em}
   .thread{--w:2.6}.thread text{font-size:15px}
   .animal{aspect-ratio:.8}.topic{font-size:16px}.topic.t2{left:54%}.key{gap:13px;font-size:14px}
   .pick button{font-size:16px}
+  .trio{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px 24px}
+  .trio .hg{grid-area:1/1}.trio .ht{grid-area:1/2;margin-top:0;align-self:end}.trio h3{font-size:21px}
+  .trio h4{grid-area:calc(var(--i)*3 + 2)/1/auto/span 1;margin-top:12px}
+  .trio .ground{grid-area:calc(var(--i)*3 + 3)/1}.trio .track{grid-area:calc(var(--i)*3 + 3)/2}
+  .trio .src{grid-area:calc(var(--i)*3 + 4)/2}
   .fact b{font-size:28px}
   blockquote{font-size:20px}
   .setup .code pre{white-space:pre-wrap;overflow-wrap:anywhere}.setup .code pre code{overflow-wrap:anywhere}}

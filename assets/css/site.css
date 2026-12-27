@@ -121,10 +121,12 @@ dialog::backdrop{background:rgb(16 48 61/.5)}
 .nohit .mouse{width:26px;height:60px;transform:rotate(68deg);margin:0 18px;flex:none}
 .nohit .mouse .tail{animation:sway .9s ease-in-out infinite alternate}
 #film{width:min(1100px,calc(100vw - 24px));background:#000}
-#film video,#film iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
+#film iframe{display:block;width:100%;aspect-ratio:16/9;border:0}
 #film .yt{aspect-ratio:16/9}
-#film form{position:absolute;right:8px;top:8px}
+#film form{display:flex;justify-content:flex-end;align-items:center;gap:18px;padding:8px}
+#film form a{color:#fff;font-weight:650}
 #film button{min-height:40px;padding:0 14px;border:0;border-radius:6px;background:#fff;color:#10303d;font-weight:650;cursor:pointer}
+#watch{display:inline-flex;align-items:center;color:inherit}
 
 /* documentation */
 .docs{display:grid;grid-template-columns:266px minmax(0,1fr);max-width:1480px;margin-inline:auto;padding-inline:var(--pad);gap:52px;align-items:start}
