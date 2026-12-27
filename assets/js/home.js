@@ -159,12 +159,17 @@ calm.addEventListener('change', () => { if (calm.matches) stacks.forEach(s => s.
 const seen = new IntersectionObserver(list => list.forEach(({ target: v, isIntersecting: on }) => { if (on && !calm.matches) v.play().catch(() => {}); else v.pause(); }), { threshold: .25 });
 $$('.trio video', box).forEach(v => seen.observe(v));
 
-/* The video at the top starts by itself, waits while it is off screen and stays paused if the visitor paused it */
+/* The video at the top starts by itself, with sound if the browser allows it. Most browsers allow sound only after a click, a tap or a key,
+   so there it starts silent and the sound comes on with the first one. It waits while it is off screen and stays paused if the visitor paused it */
 const promo = $('#promo'); let mine = false;
 if (promo) {
-  if (calm.matches) { promo.autoplay = false; promo.pause(); }
+  const start = async () => { try { await promo.play(); } catch (e) { if (e.name !== 'NotAllowedError') return; promo.muted = true; wait(); promo.play().catch(() => {}); } };
+  const wait = () => ['click', 'keydown'].forEach(k => document.addEventListener(k, sound, true)), done = () => ['click', 'keydown'].forEach(k => document.removeEventListener(k, sound, true));
+  const sound = e => { if (e.target === promo || e.key === 'Escape') return; done(); promo.muted = false; if (!promo.paused) start(); };   // the player has its own sound button
+  promo.addEventListener('volumechange', () => { if (!promo.muted) done(); });
   promo.addEventListener('playing', () => { mine = false; });
-  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !promo.paused && promo.muted) { mine = true; promo.pause(); } else if (e.isIntersecting && mine) promo.play().catch(() => {}); }, { threshold: .1 }).observe(promo);
+  promo.muted = false; if (calm.matches) { promo.autoplay = false; promo.pause(); } else start();
+  new IntersectionObserver(([e]) => { if (!e.isIntersecting && !promo.paused) { mine = true; promo.pause(); } else if (e.isIntersecting && mine) start(); }, { threshold: .1 }).observe(promo);
 }
 
 /* The rule: the steps and the score change together */
