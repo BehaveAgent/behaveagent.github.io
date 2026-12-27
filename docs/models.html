@@ -36,8 +36,8 @@
 <td>Online, or on your computer with Ollama</td>
 </tr>
 <tr>
-<td>Labeling frames</td>
-<td>Gemini (default), SEED-VL, PaintPoint, Molmo or by hand</td>
+<td>Labeling frames (grounding)</td>
+<td>GPT-6.3 Astra (recommended and default), Gemini, SEED-VL, PaintPoint, Molmo or by hand</td>
 <td>Online, except Molmo and labeling by hand</td>
 </tr>
 <tr>
@@ -61,13 +61,13 @@
 <h3 id="models-desktop-app">Desktop app<a class="hash" href="#models-desktop-app" aria-label="Link to this section">#</a></h3>
 <p>Open <strong>Settings</strong>, then <strong>Models &amp; API</strong>. Choose the agent model, enter the keys you have and select <strong>Save</strong>. You only need the key of the provider you use. If it is missing, the app asks for it before it sends your first message.</p>
 <figure><button class="shot" type="button" aria-label="Enlarge the picture"><img src="../assets/img/gui-api-key.webp" width="880" height="666" alt="The app asks for a missing key. Only the key of the selected model is required." loading="lazy" style="max-width:min(100%,480px)"></button><figcaption><b>Figure 1.</b> The app asks for a missing key. Only the key of the selected model is required.</figcaption></figure>
-<figure><button class="shot" type="button" aria-label="Enlarge the picture"><img src="../assets/img/gui-settings-models.webp" width="1520" height="1720" alt="Models &amp; API. The runtime decides how the language model is billed. The agent model does the reasoning." loading="lazy" style="max-width:min(100%,640px)"></button><figcaption><b>Figure 2.</b> Models &amp; API. The runtime decides how the language model is billed. The agent model does the reasoning.</figcaption></figure>
+<figure><button class="shot" type="button" aria-label="Enlarge the picture"><img src="../assets/img/gui-settings-models.webp" width="1520" height="1920" alt="Models &amp; API. The runtime decides how the language model is billed. The agent model does the reasoning." loading="lazy" style="max-width:min(100%,640px)"></button><figcaption><b>Figure 2.</b> Models &amp; API. The runtime decides how the language model is billed. The agent model does the reasoning.</figcaption></figure>
 <h3 id="models-terminal">Terminal<a class="hash" href="#models-terminal" aria-label="Link to this section">#</a></h3>
-<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings secret set google
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings secret set openai
 /settings secrets
 /model list
 /model use MODEL_ID</code></pre></div>
-<p>The provider names are <code>openai</code>, <code>anthropic</code>, <code>google</code>, <code>seed-vl</code> and <code>serp</code>. <code>/settings secrets</code> shows which keys are set without showing their values. To remove a key, use <code>/settings secret clear google</code>.</p>
+<p>The provider names are <code>openai</code>, <code>anthropic</code>, <code>google</code>, <code>seed-vl</code>, <code>grounding</code> and <code>serp</code>. <code>grounding</code> is the key of <a href="models.html#models-another-labeling-service">another labeling service</a>. <code>/settings secrets</code> shows which keys are set without showing their values. To remove a key, use <code>/settings secret clear openai</code>.</p>
 <h3 id="models-where-keys-are-stored">Where keys are stored<a class="hash" href="#models-where-keys-are-stored" aria-label="Link to this section">#</a></h3>
 <p>Keys are saved in <code>config.env</code> in the BehaveAgent folder. The file is excluded from Git. Never share it. If the same key is also set as a variable in your shell, the shell value is used.</p>
 <h2 id="models-direct-providers">Direct providers<a class="hash" href="#models-direct-providers" aria-label="Link to this section">#</a></h2>
@@ -98,6 +98,59 @@
 </tr>
 </tbody>
 </table></div>
+<p>These current models are listed in the app and in <code>/model list</code>. The defaults above stay as they are until you change them.</p>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Provider</th>
+<th>Model</th>
+<th>Name to enter</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>OpenAI</td>
+<td>GPT-6.3 Astra</td>
+<td><code>gpt-6.3-astra</code></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>GPT-6.2 Sol</td>
+<td><code>gpt-6.2-sol</code></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>GPT-6.1 Terra</td>
+<td><code>gpt-6.1-terra</code></td>
+</tr>
+<tr>
+<td>OpenAI</td>
+<td>GPT-6 Luna</td>
+<td><code>gpt-6-luna</code></td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude Fable 5.2</td>
+<td><code>claude-fable-5-2</code></td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude Opus 5.6</td>
+<td><code>claude-opus-5-6</code></td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude Sonnet 5.6</td>
+<td><code>claude-sonnet-5-6</code></td>
+</tr>
+<tr>
+<td>Anthropic</td>
+<td>Claude Haiku 5.5</td>
+<td><code>claude-haiku-5-5</code></td>
+</tr>
+</tbody>
+</table></div>
+<p>Other models work too if you type their exact name. Some Claude models can decline a request because of their safety filters. BehaveAgent then shows a message, and you can choose another model.</p>
 <p><code>/model use MODEL_ID</code> changes the model for the current session. The model matters for the quality of an analysis, so record its name with your results.</p>
 <h2 id="models-codex-subscription">Codex subscription<a class="hash" href="#models-codex-subscription" aria-label="Link to this section">#</a></h2>
 <p>You can run the agent through a ChatGPT plan instead of a key. Install the Codex CLI, then connect it.</p>
@@ -149,6 +202,7 @@
 <h2 id="models-reasoning-effort">Reasoning effort<a class="hash" href="#models-reasoning-effort" aria-label="Link to this section">#</a></h2>
 <p>Higher effort gives the model more time to think, takes longer and costs more. The default is <code>high</code>. Use the menu next to <strong>Send</strong> in the desktop app, or <code>/reasoning low</code>, <code>medium</code>, <code>high</code> or <code>xhigh</code> in the terminal.</p>
 <h2 id="models-labeling-backends">Labeling backends<a class="hash" href="#models-labeling-backends" aria-label="Link to this section">#</a></h2>
+<p>Labeling, also called grounding, places the points that the pose model learns from. <strong>We recommend GPT-6.3 Astra.</strong> It gets the whole frame and needs no outline or crop. See the <a href="models.html#models-grounding-benchmark">benchmark</a>.</p>
 <div class="scroll"><table class="stack">
 <thead>
 <tr>
@@ -159,9 +213,14 @@
 </thead>
 <tbody>
 <tr>
+<td>GPT-6.3 Astra (<code>openai</code>)</td>
+<td>OpenAI key</td>
+<td>Recommended, and the default when an OpenAI key is saved</td>
+</tr>
+<tr>
 <td>Gemini</td>
 <td>Google key</td>
-<td>Default. Fast, works for most recordings</td>
+<td>Works well for mice. Used by default when only a Google key is saved</td>
 </tr>
 <tr>
 <td>SEED-VL</td>
@@ -186,8 +245,44 @@
 </tbody>
 </table></div>
 <p>Change the backend under <strong>Settings</strong>, <strong>Tracking &amp; Pose</strong>, <strong>Grounding backend</strong>, or in the terminal:</p>
-<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set tracking/grounding_backend manual</code></pre></div><nav class="next" aria-label="Previous and next page"><a href="quickstart.html">Previous: Your first analysis</a><a href="data.html">Next: Add your data</a></nav></div><aside class="toc" aria-label="On this page"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div><ul><li><a href="#models-enter-a-key">Enter a key</a></li><li class=sub><a href="#models-desktop-app">Desktop app</a></li><li class=sub><a href="#models-terminal">Terminal</a></li><li class=sub><a href="#models-where-keys-are-stored">Where keys are stored</a></li><li><a href="#models-direct-providers">Direct providers</a></li><li><a href="#models-codex-subscription">Codex subscription</a></li><li><a href="#models-local-models-with-ollama">Local models with Ollama</a></li><li><a href="#models-reasoning-effort">Reasoning effort</a></li><li><a href="#models-labeling-backends">Labeling backends</a></li></ul></aside></article></main></div><footer class="foot"><div class="wrap">
-<div><h2>Cite BehaveAgent</h2><p>Aljović A, Lin Z, Wang W, et al. An autonomous AI agent for universal behavior analysis. bioRxiv (2025). <a href="https://doi.org/10.1101/2025.05.15.653585">doi.org/10.1101/2025.05.15.653585</a></p></div>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set tracking/grounding_backend openai
+/settings set tracking/grounding_input full_frame</code></pre></div>
+<div class="scroll"><table class="stack">
+<thead>
+<tr>
+<th>Setting</th>
+<th>Values</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><code>tracking/grounding_backend</code></td>
+<td><code>auto</code> (default), <code>openai</code>, <code>gemini</code>, <code>seedvl</code>, <code>molmo</code>, <code>paintpoint</code> or <code>manual</code>. <code>auto</code> uses GPT-6.3 Astra when an OpenAI key is saved, and Gemini when only a Google key is saved</td>
+</tr>
+<tr>
+<td><code>tracking/grounding_model</code></td>
+<td>Another model of the <code>openai</code> or <code>gemini</code> backend. Empty uses the default</td>
+</tr>
+<tr>
+<td><code>tracking/grounding_input</code></td>
+<td><code>full_frame</code> sends the whole frame. <code>crop</code> outlines each animal and sends a crop around it. <code>auto</code> uses full frames for <code>openai</code> and crops for <code>gemini</code></td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="models-another-labeling-service">Another labeling service<a class="hash" href="#models-another-labeling-service" aria-label="Link to this section">#</a></h3>
+<p>The <code>openai</code> backend also works with other services that have an OpenAI-compatible API and accept images. Set the address and the name of the model, then enter the key of that service. Your OpenAI key is not sent there.</p>
+<div class="code"><button class="copy" type="button"><svg viewBox="0 0 20 16" aria-hidden="true"><polyline points="2,9 7.5,14 18,2"/><circle cx="2" cy="9" r="2.3" fill="#8a5cc2"/><circle cx="7.5" cy="14" r="2.3" fill="#00a0d2"/><circle cx="18" cy="2" r="2.3" fill="#e2465f"/></svg><span>Copy</span></button><pre tabindex="0"><code>/settings set tracking/grounding_base_url https://example.org/v1
+/settings set tracking/grounding_model MODEL_ID
+/settings secret set grounding</code></pre></div>
+<h2 id="models-grounding-benchmark">Grounding benchmark<a class="hash" href="#models-grounding-benchmark" aria-label="Link to this section">#</a></h2>
+<p>We compared the models on 125 frames of our own mouse recordings with 873 points that a person labeled.</p>
+<figure><button class="shot" type="button" aria-label="Enlarge the picture"><img src="../assets/img/grounding-benchmark.webp" width="1980" height="770" alt="A, points within 5 px of the human label. A missing point counts as an error. Error bars are 95% confidence intervals. SEED-VL and Molmo are shown with their best input. B, share of points within each distance from the human label." loading="lazy"></button><figcaption><b>Figure 3.</b> <strong>A</strong>, points within 5 px of the human label. A missing point counts as an error. Error bars are 95% confidence intervals. SEED-VL and Molmo are shown with their best input. <strong>B</strong>, share of points within each distance from the human label.</figcaption></figure>
+<ul>
+<li><strong>GPT-6.3 Astra</strong> placed the most points within 5 px (95.9%) and made few large errors. 3 of 873 points were more than 10 px away or missing, compared with 14 for Gemini on a crop.</li>
+<li><strong>Gemini on a crop</strong> is slightly more precise for small distances. The median error was 1.2 px, compared with 1.4 px for Astra.</li>
+</ul>
+<p>Astra cost about $0.02 per frame in December 2026. Results can differ for other animals and cameras, so check the labeled frames before you train.</p><nav class="next" aria-label="Previous and next page"><a href="quickstart.html">Previous: Your first analysis</a><a href="data.html">Next: Add your data</a></nav></div><aside class="toc" aria-label="On this page"><div class="trail"><i></i><svg class="mouse" viewBox="0 0 18 42" aria-hidden="true"><path class="tail" d="M9 26C6 31 12 34 9 41"/><g class="body"><path class="fur" d="M9 1.5C7 3.5 5.8 6 5.2 9 3.6 12 2.6 16 3 20c.4 4.4 2.8 7 6 7s5.6-2.600 6-7c.4-4-.6-8-2.200-11C12.200 6 11 3.500 9 1.500Z"/><circle class="ear" cx="4.500" cy="9.200" r="2.900"/><circle class="ear" cx="13.500" cy="9.200" r="2.900"/><circle class="nose" cx="9" cy="1.900" r="1.500"/></g></svg></div><ul><li><a href="#models-enter-a-key">Enter a key</a></li><li class=sub><a href="#models-desktop-app">Desktop app</a></li><li class=sub><a href="#models-terminal">Terminal</a></li><li class=sub><a href="#models-where-keys-are-stored">Where keys are stored</a></li><li><a href="#models-direct-providers">Direct providers</a></li><li><a href="#models-codex-subscription">Codex subscription</a></li><li><a href="#models-local-models-with-ollama">Local models with Ollama</a></li><li><a href="#models-reasoning-effort">Reasoning effort</a></li><li><a href="#models-labeling-backends">Labeling backends</a></li><li class=sub><a href="#models-another-labeling-service">Another labeling service</a></li><li><a href="#models-grounding-benchmark">Grounding benchmark</a></li></ul></aside></article></main></div><footer class="foot"><div class="wrap">
+<div><h2>Cite BehaveAgent</h2><p>Aljović A, Lin Z, Wang W, et al. An autonomous AI agent for universal behavior analysis. bioRxiv (2025). <a href="https://doi.org/10.1101/2025.05.15.653585">doi.org/10.1101/2025.05.15.653585</a>. The final paper is still in revision.</p></div>
 <div><h2>Documentation</h2><ul><li><a href="installation.html">Installation</a></li><li><a href="quickstart.html">Your first analysis</a></li><li><a href="commands.html">Commands</a></li><li><a href="troubleshooting.html">Troubleshooting</a></li></ul></div>
 <div><h2>Project</h2><ul><li><a href="https://github.com/alms93/BehaveAgent">Source code on GitHub</a></li><li><a href="https://github.com/alms93/BehaveAgent/issues">Report a problem</a></li><li><a href="citation.html">Cite and license</a></li></ul></div>
 </div></footer>

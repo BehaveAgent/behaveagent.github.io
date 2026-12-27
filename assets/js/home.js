@@ -137,8 +137,14 @@ let turn; $$('#rule button').forEach(b => b.addEventListener('click', () => {
 const tabs = $$('[role=tab]', box), choose = i => tabs.forEach((x, j) => { x.setAttribute('aria-selected', j === i); x.tabIndex = j === i ? 0 : -1; document.getElementById(x.getAttribute('aria-controls')).hidden = j !== i; });
 tabs.forEach((x, i) => { x.addEventListener('click', () => choose(i)); x.addEventListener('keydown', e => { if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') { choose(1 - i); tabs[1 - i].focus(); } }); });
 
-const reel = $('#film'); $('#watch').addEventListener('click', () => { reel.showModal(); $('video', reel).play().catch(() => {}); });
-reel.addEventListener('close', () => $('video', reel).pause()); reel.addEventListener('click', e => { if (e.target === reel) reel.close(); });
+/* Promo video. The YouTube player is loaded only after a click and removed when the window closes */
+const reel = $('#film'), yt = $('.yt', reel);
+$('#watch').addEventListener('click', () => {
+  reel.showModal(); if (!yt) { $('video', reel).play().catch(() => {}); return; }
+  const f = document.createElement('iframe'); f.src = `https://www.youtube-nocookie.com/embed/${yt.dataset.youtube}?autoplay=1&rel=0&playsinline=1`; f.title = 'Video about BehaveAgent';
+  f.allow = 'autoplay; encrypted-media; fullscreen; picture-in-picture'; f.referrerPolicy = 'strict-origin-when-cross-origin'; f.allowFullscreen = true; yt.replaceChildren(f);
+});
+reel.addEventListener('close', () => { if (yt) yt.replaceChildren(); else $('video', reel).pause(); }); reel.addEventListener('click', e => { if (e.target === reel) reel.close(); });
 
 const fit = () => { if (box.clientWidth) build(); };
 new ResizeObserver(fit).observe(box); document.fonts?.ready.then(fit); addEventListener('scroll', aim, { passive: true }); addEventListener('ba-view', fit);
